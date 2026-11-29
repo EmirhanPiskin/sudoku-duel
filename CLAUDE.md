@@ -257,6 +257,18 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
    - ✅ Kafa kafaya tablo
    - 🔶 Bildirimler — trigger, metin/görünürlük, okundu, abonelik uçları doğrulandı (18 kontrol);
      gerçek push tarayıcıda denenmedi (Chrome'da /news → Aç → Test)
-6. Yayına alma (sıradaki aday): HTTPS'te hosting + Postgres (Neon/Supabase/VPS), PWA ikonları, gerçek VAPID_SUBJECT
+6. 🔶 Yayına alma — Vercel (fra1) + Neon (Frankfurt) + GitHub (private). Kod hazır ve commit'li; hesap adımları
+   Emirhan'da, rehber: `docs/deploy.md`. Sıfırdan başlanacak (yerel veri taşınmıyor).
+   - Native mobil uygulama konuşuldu → şimdilik HAYIR: sunucu yine gerekli, iPhone dağıtımı (Apple hesabı/Mac) zor,
+     arayüz baştan yazılırdı. PWA + Ana Ekrana Ekle ile aynı sonuç. Geniş kitleye açılırsa yeniden düşünülür
+     (src/core ve API aynen kullanılır). Belinay iPhone kullanıyor → iOS 16.4+, Safari'den Ana Ekrana Ekle şart.
+
+### Yayın notları
+- `src/app/icon.tsx` (/icon/32, /192, /512) ve `apple-icon.tsx` (180) `ImageResponse` ile build'de üretilir; çizim `icon-art.tsx`.
+- `vercel.json` → `regions: ["fra1"]`. `package.json` → `engines.node >= 22`.
+- Canlıda `DATABASE_URL` = Neon **pooled**; betikler `DATABASE_URL_UNPOOLED` varsa onu kullanır (advisory lock doğrudan
+  bağlantı ister) ve bağlandığı host'u ilk satırda yazar. Vercel build migration çalıştırmaz — önce şema, sonra kod.
+- `.gitattributes` her şeyi LF yapar; migration checksum'ı da CRLF→LF normalize eder (Windows'ta "değiştirilmiş" hatası olmasın).
+- Git: `main` dalı. Commit sonuna `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 
 Yerel geliştirme: Windows'ta PostgreSQL 18 servisi (localhost:5432) kurulu.
