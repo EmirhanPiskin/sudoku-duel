@@ -1,0 +1,2227 @@
+[
+  {
+    "difficulty": "easy",
+    "number": 1,
+    "seed": 1,
+    "givens": "004000109960000000070200864040052916090617040621930080439006070000000031705000600",
+    "solution": "854763129962481357173295864347852916598617243621934785439126578286579431715348692",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 2,
+    "seed": 3,
+    "givens": "360429005080000309400008010832900057000050000790001624020700003506000090900682071",
+    "solution": "361429785287516349459378216832964157614257938795831624128795463576143892943682571",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 3,
+    "seed": 4,
+    "givens": "402083000076200009003040210008402070069050840040308500094020300100004950000670104",
+    "solution": "412983765876215439953746218538492671269157843741368592694521387127834956385679124",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 4,
+    "seed": 5,
+    "givens": "075230000009800423000961080008003050036090710010600800050316000493005100000029370",
+    "solution": "875234691169857423324961587948173256236598714517642839752316948493785162681429375",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 5,
+    "seed": 7,
+    "givens": "030201470001003906790450000902000000150768094000000305000089031309600500086302040",
+    "solution": "635291478421873956798456123942135867153768294867924315274589631319647582586312749",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 6,
+    "seed": 8,
+    "givens": "405386179300007064000004200802900000010030080000002903001400000640100005259763801",
+    "solution": "425386179398217564176594238832941657917635482564872913781459326643128795259763841",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 7,
+    "seed": 10,
+    "givens": "030602090175034800200000700804009037900020008610800209001000004002460175040307080",
+    "solution": "438672591175934826269581743824159637953726418617843259781295364392468175546317982",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 8,
+    "seed": 11,
+    "givens": "602050003000264190407800500060090030009473600030080040003005908025618000800040201",
+    "solution": "612957483358264197497831526764192835589473612231586749143725968925618374876349251",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 9,
+    "seed": 15,
+    "givens": "000730000734001009218540000106000037800394001950000408000065713300200684000083000",
+    "solution": "569738142734621859218549376146852937827394561953176428482965713395217684671483295",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 10,
+    "seed": 18,
+    "givens": "003021007090000432407050160040708000050294070000605080064070509971000020500180700",
+    "solution": "683421957195867432427953168246718395358294671719635284864372519971546823532189746",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 11,
+    "seed": 21,
+    "givens": "090000000210780639840006500000900005479325168500007000002600071167052083000000050",
+    "solution": "796513842215784639843296517638941725479325168521867394952638471167452983384179256",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 12,
+    "seed": 26,
+    "givens": "800300402301006000070802006782000040109274803030000721600501070000900105508003004",
+    "solution": "856317492321496587974852316782135649169274853435689721693541278247968135518723964",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 13,
+    "seed": 32,
+    "givens": "040200000030940000780563102623004800900030004004700963805421037000059020000006090",
+    "solution": "546217389231948756789563142623194875978635214154782963895421637367859421412376598",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 14,
+    "seed": 33,
+    "givens": "700026080501090030062000407090083600608070904005260070809000340070040105020930008",
+    "solution": "743126589581794236962358417297483651638571924415269873859617342376842195124935768",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 15,
+    "seed": 34,
+    "givens": "560004398090005400000900056019050030005367800030090240940001000001500080356800021",
+    "solution": "562714398193685472784923156819452637425367819637198245948271563271536984356849721",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 16,
+    "seed": 35,
+    "givens": "003007400008304697400860035020000006045030120100000080580093002397206800002700900",
+    "solution": "963527418258314697471869235829451376745638129136972584584193762397246851612785943",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 17,
+    "seed": 36,
+    "givens": "650473002000098041004000036067002400400050007003700950710000300240530000800164075",
+    "solution": "651473892372698541984215736567982413498351627123746958715829364246537189839164275",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 18,
+    "seed": 42,
+    "givens": "807043590035100070000070048020810000076020850000069010610030000080001460053480107",
+    "solution": "867243591435198276291675348529817634176324859348569712614732985782951463953486127",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 19,
+    "seed": 43,
+    "givens": "070410830005000020300509147016300400004060200003007590632804001080000900091075080",
+    "solution": "279416835145783629368529147916352478754968213823147596632894751587231964491675382",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 20,
+    "seed": 50,
+    "givens": "000460809060500703509800240000300097008716500750004000095007402107009030302058000",
+    "solution": "273461859864592713519873246426385197938716524751924368695137482187249635342658971",
+    "givenCount": 37,
+    "score": 44,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 44
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 21,
+    "seed": 2,
+    "givens": "090020800270015904000930002900800726000309000851006009500094000109760085006080090",
+    "solution": "693427851278615934415938672934851726762349518851276349587194263129763485346582197",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 22,
+    "seed": 6,
+    "givens": "706000400000790562024305070007902006600000003500806700070209610215083000009000308",
+    "solution": "756128439183794562924365871847932156691457283532816794378249615215683947469571328",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 23,
+    "seed": 9,
+    "givens": "000308590082009000309010047260000100403105206005000039520090301000500780078604000",
+    "solution": "641378592782459613359216847267943158493185276815762439524897361936521784178634925",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 24,
+    "seed": 12,
+    "givens": "000690703073081000590000064267000405000504000304000129730000041000710350105048000",
+    "solution": "482695713673481592591273864267139485819524637354867129738956241946712358125348976",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 25,
+    "seed": 13,
+    "givens": "040760050508403600031500008106300890000000000053006204300009540005201907080054030",
+    "solution": "249768351578413629631592478126347895894125763753986214312879546465231987987654132",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 26,
+    "seed": 14,
+    "givens": "020000409430070126006230000100085003090302050300740008000097800589010072601000090",
+    "solution": "728156439435879126916234587167985243894362751352741968243697815589413672671528394",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 27,
+    "seed": 16,
+    "givens": "460030205080504000002790801000003520096000130043900000905072400000301070801040052",
+    "solution": "467138295189524763352796841718463529596287134243915687935872416624351978871649352",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 28,
+    "seed": 17,
+    "givens": "390000000845769003607301000100057000930000051000410008000206509500198432000000076",
+    "solution": "391825647845769213627341895168957324934682751752413968413276589576198432289534176",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 29,
+    "seed": 19,
+    "givens": "900456813008090005000020004701900000204603509000005401400030000500060200829147006",
+    "solution": "972456813648391725135728964751984632284613579396275481467532198513869247829147356",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 30,
+    "seed": 20,
+    "givens": "036100002007290008000080160000837509093000840508964000071050000300041700400009630",
+    "solution": "836175492147296358952483167264837519793512846518964273671358924329641785485729631",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 31,
+    "seed": 22,
+    "givens": "000800670080420510053060008000970230290000067074086000400030980027049050039008000",
+    "solution": "142895673786423519953167428568971234291354867374286195415732986827649351639518742",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 32,
+    "seed": 23,
+    "givens": "408300207060700500020050108600109800010806020002503001201030080004007010306008405",
+    "solution": "458391267163782549729654138637129854915846723842573691271435986584967312396218475",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 33,
+    "seed": 24,
+    "givens": "205090071400053600030000250760900000501308407000005013054000080009580002120070506",
+    "solution": "285694371417253698936817254763941825591328467842765913654132789379586142128479536",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 34,
+    "seed": 25,
+    "givens": "051408206800016000690002840080000600070903010004000090018600032000530004405201960",
+    "solution": "351498276842716359697352841983174625576923418124865793718649532269537184435281967",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 35,
+    "seed": 27,
+    "givens": "009400203371000800040010065028700041007000600460008970730020080004000136106009500",
+    "solution": "659487213371562894842913765528796341917234658463158972735621489294875136186349527",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 36,
+    "seed": 28,
+    "givens": "020700000017306020060400031001060075408501203670030900950003080080102540000007090",
+    "solution": "324719658517386429869425731231964875498571263675238914952643187783192546146857392",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 37,
+    "seed": 29,
+    "givens": "008024603100700052009010070402139008000000000500842709040090100890001006301450200",
+    "solution": "758924613134786952629315874472139568983567421516842739247693185895271346361458297",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 38,
+    "seed": 30,
+    "givens": "903080000000107802007063901090374000705000604000615090508730100201908000000050708",
+    "solution": "913582476654197832827463951196374285735829614482615397548736129271948563369251748",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 39,
+    "seed": 31,
+    "givens": "500060000000040270026398400142053800005000100009420653007532960061070000000010008",
+    "solution": "514267389398145276726398415142653897635789124879421653487532961961874532253916748",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 40,
+    "seed": 38,
+    "givens": "000510000605000200104006057007985030250407081080123700560200803002000104000038000",
+    "solution": "378512496695374218124896357417985632253467981986123745569241873832759164741638529",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 41,
+    "seed": 39,
+    "givens": "049107006000003020138040000070420930020609050094081060000060213080700000600504870",
+    "solution": "249157386765893124138246597876425931321679458594381762457968213983712645612534879",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 42,
+    "seed": 40,
+    "givens": "360042078005081630090007000100600500906000301007003002000800040054230800830710056",
+    "solution": "361542978275981634498367125143628597926475381587193462612859743754236819839714256",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 43,
+    "seed": 41,
+    "givens": "600003150200180000571620009006030501007000400805060200300012674000096003062300005",
+    "solution": "648973152293185746571624389426837591937251468815469237389512674154796823762348915",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 44,
+    "seed": 44,
+    "givens": "006510000017420008400093005954000010801000203070000859600370001700065980000089600",
+    "solution": "396518472517426398428793165954832716861957243273641859689374521732165984145289637",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 45,
+    "seed": 45,
+    "givens": "000062001067030520041000036059008000780205069000300480670000910015070240400180000",
+    "solution": "538462791967831524241759836359648172784215369126397485673524918815976243492183657",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 46,
+    "seed": 46,
+    "givens": "029078460000000380807060000405900038200706004190004502000010803081000000063580940",
+    "solution": "329178465614295387857463219475921638238756194196834572942617853581349726763582941",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 47,
+    "seed": 47,
+    "givens": "031974500050000009069302000003006201010805040502100600000509120900000080005238490",
+    "solution": "831974562254681739769352814483796251617825943592143678348569127926417385175238496",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 48,
+    "seed": 48,
+    "givens": "040905160806004200000081403000500029230000014970002000409750000007400802058206040",
+    "solution": "743925168816374295592681473681547329235869714974132586429758631167493852358216947",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 49,
+    "seed": 49,
+    "givens": "971200000050600010204170005502007460000508000013900208100069504040001020000002187",
+    "solution": "971285643358694712264173895582317469496528371713946258127869534845731926639452187",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "easy",
+    "number": 50,
+    "seed": 51,
+    "givens": "700523090203040605080000020408090061000408000390070504040000010501080307030214009",
+    "solution": "764523198213849675985167423458392761176458932392671584849735216521986347637214859",
+    "givenCount": 36,
+    "score": 45,
+    "hardestTechnique": "hiddenSingle",
+    "techniques": {
+      "hiddenSingle": 45
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 1,
+    "seed": 824,
+    "givens": "050000002040302586002800030000043090090208040030190000080006900529401070600000050",
+    "solution": "358964712941372586762815439275643198196258347834197265487536921529481673613729854",
+    "givenCount": 32,
+    "score": 54,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "pointing": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 2,
+    "seed": 510,
+    "givens": "070900001210000508900201040500090100000104000001050009060708005802000014100009060",
+    "solution": "478965231216347598935281647543892176689174352721653489364718925892536714157429863",
+    "givenCount": 30,
+    "score": 56,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "pointing": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 3,
+    "seed": 362,
+    "givens": "050301000600250070091000500000030080034107290070080000002000930060019002000703050",
+    "solution": "257391864683254179491678523126935487834167295579482316712546938365819742948723651",
+    "givenCount": 30,
+    "score": 57,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 1,
+      "pointing": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 4,
+    "seed": 556,
+    "givens": "020030900000200070341000000600040087089705140470010009000000765050007000008050090",
+    "solution": "827534916596281374341976528615349287289765143473812659132498765954627831768153492",
+    "givenCount": 30,
+    "score": 57,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "pointing": 1,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 5,
+    "seed": 784,
+    "givens": "001007008200054000040006030020500300650030027004002090010200080000190003500700900",
+    "solution": "361927458298354671745816239127589346659431827834672195913265784472198563586743912",
+    "givenCount": 29,
+    "score": 58,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 51,
+      "claiming": 1,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 6,
+    "seed": 458,
+    "givens": "000000067006050000005902010507008026000604000260300104030706200000010600680000000",
+    "solution": "924831567316457982875962413547198326193624875268375194431786259759213648682549731",
+    "givenCount": 28,
+    "score": 58,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 7,
+    "seed": 770,
+    "givens": "120800000005020080070100500002010700790000016001060800008007060030040200000002031",
+    "solution": "123875694945326187876194523682413759794258316351769842218937465539641278467582931",
+    "givenCount": 28,
+    "score": 58,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 8,
+    "seed": 840,
+    "givens": "000056040010070500000100007006090075300207008790030400600003000007020030030960000",
+    "solution": "872356941419872563563149827126498375354217698798635412641783259987524136235961784",
+    "givenCount": 28,
+    "score": 58,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 9,
+    "seed": 164,
+    "givens": "230000000000850907008001006300070800050608070002040005700500400405013000000000052",
+    "solution": "237964581614852937598731246346175829951628374872349165729586413465213798183497652",
+    "givenCount": 28,
+    "score": 59,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 1,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 10,
+    "seed": 370,
+    "givens": "005610730020700100000800009004001003060000050100500800600009000008007010032084500",
+    "solution": "495612738826793145317845269584921673263478951179536824641259387958367412732184596",
+    "givenCount": 28,
+    "score": 60,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 11,
+    "seed": 462,
+    "givens": "007020609000046001000390047980003070030000090070600052720064000800910000509030400",
+    "solution": "347521689298746531156398247982453176635172894471689352723864915864915723519237468",
+    "givenCount": 32,
+    "score": 61,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 47,
+      "pointing": 2,
+      "nakedSingle": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 12,
+    "seed": 424,
+    "givens": "007080306010603020080000700070320100000407000001096070009000030030701050106030200",
+    "solution": "297185346514673928683249715975328164368417592421596873749852631832761459156934287",
+    "givenCount": 30,
+    "score": 61,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 13,
+    "seed": 791,
+    "givens": "500740260080006700007000000048050000792000538000080940000000600004600050065072003",
+    "solution": "539748261481326795627519384348957126792164538156283947813495672274631859965872413",
+    "givenCount": 30,
+    "score": 61,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 14,
+    "seed": 337,
+    "givens": "560000701100700030007400006600300800700010002005007009200008900070003008906000043",
+    "solution": "564239781129786435837451296612395874798614352345827619253148967471963528986572143",
+    "givenCount": 29,
+    "score": 62,
+    "hardestTechnique": "nakedPair",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 2,
+      "nakedPair": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 15,
+    "seed": 548,
+    "givens": "060800200500006000007300100021060040040701060080040710009005800000900003006008090",
+    "solution": "164857239532196487897324156721563948945781362683249715319675824458912673276438591",
+    "givenCount": 28,
+    "score": 62,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 4,
+      "pointing": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 16,
+    "seed": 272,
+    "givens": "006300200400020053020000980053061000000000000000940630035000090610050002002003100",
+    "solution": "576389214498126753321574986953261847164837529287945631735612498619458372842793165",
+    "givenCount": 28,
+    "score": 63,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 17,
+    "seed": 434,
+    "givens": "500000608000000010000938740205001300004000100009700802032516000060000000708000001",
+    "solution": "597124638843675219126938745275861394384259176619743852432516987961487523758392461",
+    "givenCount": 28,
+    "score": 63,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 18,
+    "seed": 755,
+    "givens": "001500008800200076000400321020090000000705000000080010579006000610004005400007600",
+    "solution": "261573498834219576957468321726391854198745263345682917579836142613924785482157639",
+    "givenCount": 28,
+    "score": 63,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 1,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 19,
+    "seed": 465,
+    "givens": "405070100008000000601020035000035087000000000980160000740010803000000600006040702",
+    "solution": "425376198398451276671928435164235987257894361983167524749612853512783649836549712",
+    "givenCount": 28,
+    "score": 64,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "nakedSingle": 1,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 20,
+    "seed": 531,
+    "givens": "000800700609005008850670000100040600900000002004050009000083026300500104006002000",
+    "solution": "241839765679125348853674291132948657985367412764251839517483926328596174496712583",
+    "givenCount": 28,
+    "score": 64,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 2,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 21,
+    "seed": 716,
+    "givens": "024000019000002005500900004053720000000403000000016590600004001900500000480000370",
+    "solution": "724635819398142765516978234153729648869453127247816593672384951931567482485291376",
+    "givenCount": 28,
+    "score": 64,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 2,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 22,
+    "seed": 668,
+    "givens": "700050003040123700000000600006930004090000020500084300008000000003268070100090002",
+    "solution": "781659243645123798239847615876932154394516827512784369928471536453268971167395482",
+    "givenCount": 28,
+    "score": 65,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 23,
+    "seed": 37,
+    "givens": "407008020098340001100009500054000030000903000070000860006200008800034790040800302",
+    "solution": "467518923598342671132679584254786139681953247973421865316297458825134796749865312",
+    "givenCount": 32,
+    "score": 66,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 47,
+      "nakedSingle": 2,
+      "pointing": 2,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 24,
+    "seed": 560,
+    "givens": "700260000002805604006000020090008400420501069001900050030000200204306900000042005",
+    "solution": "745263198312895674986417523597628431423571869861934752138759246254386917679142385",
+    "givenCount": 32,
+    "score": 66,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 47,
+      "nakedSingle": 2,
+      "pointing": 2,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 25,
+    "seed": 237,
+    "givens": "400009000000350741270600000015000000680000075000000910000005097564027000000100006",
+    "solution": "453719862896352741271684539715893624689241375342576918138465297564927183927138456",
+    "givenCount": 28,
+    "score": 66,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "pointing": 2,
+      "nakedSingle": 3
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 26,
+    "seed": 542,
+    "givens": "024800005000000609500100020030960040000504000060027090040009008907000000300002960",
+    "solution": "624893715173245689589176423731968542892514376465327891246739158957681234318452967",
+    "givenCount": 28,
+    "score": 66,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 3,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 27,
+    "seed": 66,
+    "givens": "000200590090706308050010000005000803020000070601000400000060050507109080019005000",
+    "solution": "736284591192756348854913762945672813328541976671398425283467159567139284419825637",
+    "givenCount": 28,
+    "score": 67,
+    "hardestTechnique": "nakedPair",
+    "techniques": {
+      "hiddenSingle": 52,
+      "nakedSingle": 1,
+      "pointing": 1,
+      "nakedPair": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 28,
+    "seed": 229,
+    "givens": "000000603000020508780009004007980000090207050000045700100400026805090000409000000",
+    "solution": "251874693934126578786539214547981362398267451612345789173458926825693147469712835",
+    "givenCount": 28,
+    "score": 67,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 4,
+      "pointing": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 29,
+    "seed": 87,
+    "givens": "001004030020010006430900005090020500806000207004080060300008051500070080080300600",
+    "solution": "671254839925813476438967125793426518816539247254781963342698751569172384187345692",
+    "givenCount": 30,
+    "score": 68,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 2,
+      "pointing": 3
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 30,
+    "seed": 449,
+    "givens": "000950020080600790400007306600492030000000000090365002706500003018003060040016000",
+    "solution": "367958421182634795459127386671492538235781649894365172726549813518273964943816257",
+    "givenCount": 32,
+    "score": 69,
+    "hardestTechnique": "hiddenPair",
+    "techniques": {
+      "hiddenSingle": 49,
+      "pointing": 2,
+      "hiddenPair": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 31,
+    "seed": 378,
+    "givens": "070030450000460090001009003000000080237000149090000000500200800080046000049010060",
+    "solution": "976132458328465791451789623615974382237658149894321576563297814182546937749813265",
+    "givenCount": 28,
+    "score": 69,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 2,
+      "claiming": 1,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 32,
+    "seed": 780,
+    "givens": "600045000030209000950001807006000080100000003070000900208900054000504070000680001",
+    "solution": "627845139831279465954361827496153782182796543573428916218937654369514278745682391",
+    "givenCount": 28,
+    "score": 69,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "nakedSingle": 1,
+      "pointing": 3
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 33,
+    "seed": 153,
+    "givens": "037900000100420060800030000208000100900842006006000308000060001090018007000009580",
+    "solution": "637985412159427863824136975278653149913842756546791328785364291492518637361279584",
+    "givenCount": 29,
+    "score": 70,
+    "hardestTechnique": "nakedPair",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 1,
+      "claiming": 1,
+      "nakedPair": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 34,
+    "seed": 407,
+    "givens": "000060790000270003200004600000005140140000068095400000002600004700048000018090000",
+    "solution": "534861792681279453279354681326785149147923568895416237952637814763148925418592376",
+    "givenCount": 28,
+    "score": 70,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 51,
+      "pointing": 2,
+      "claiming": 1,
+      "nakedSingle": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 35,
+    "seed": 870,
+    "givens": "000010820000703906090080000035000000106902503000000410000060050503207000074030000",
+    "solution": "367419825851723946492685731935148672146972583728356419219864357583297164674531298",
+    "givenCount": 28,
+    "score": 70,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "pointing": 3
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 36,
+    "seed": 588,
+    "givens": "020005100006000052100260003400300000005704900000009004200048006580000300004900020",
+    "solution": "923485167746193852158267493497316285865724931312859674239548716581672349674931528",
+    "givenCount": 28,
+    "score": 71,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 3,
+      "pointing": 2,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 37,
+    "seed": 608,
+    "givens": "040050069207000000800410300400002001079000240300600008002045007000000403730020090",
+    "solution": "143258769257963184896417352468572931579831246321694578982345617615789423734126895",
+    "givenCount": 30,
+    "score": 72,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 1,
+      "pointing": 3,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 38,
+    "seed": 81,
+    "givens": "009080020301000089000001605070408950000090000096207010908500000410000503060040100",
+    "solution": "659783421321654789847921635173468952284195376596237814938516247412879563765342198",
+    "givenCount": 31,
+    "score": 73,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 47,
+      "nakedSingle": 3,
+      "pointing": 4
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 39,
+    "seed": 397,
+    "givens": "008905000020000708100708600009000070870000046010000200007403002403000060000807900",
+    "solution": "768915423925346718134728695549682371872139546316574289687493152493251867251867934",
+    "givenCount": 28,
+    "score": 73,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 4
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 40,
+    "seed": 665,
+    "givens": "081900020000005700400006000072000005860201074900000160000100007008600000050004680",
+    "solution": "581947326326815749497326518172469835865231974934578162649183257718652493253794681",
+    "givenCount": 28,
+    "score": 73,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 3,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 41,
+    "seed": 620,
+    "givens": "002001090001000007093060140000390050000504000050027000015080360600000700030100200",
+    "solution": "542871693861943527793265148176398452328514976954627831215789364689432715437156289",
+    "givenCount": 28,
+    "score": 76,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "pointing": 4,
+      "nakedSingle": 3
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 42,
+    "seed": 713,
+    "givens": "270900010000000827100040500000890360000000000042013000008030009731000000020006038",
+    "solution": "273958614495361827186247593517894362369725481842613975658132749731489256924576138",
+    "givenCount": 28,
+    "score": 76,
+    "hardestTechnique": "claiming",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 3,
+      "pointing": 3,
+      "claiming": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 43,
+    "seed": 187,
+    "givens": "900003070570080200300005081800000000002608900000000003790800004001070058080400002",
+    "solution": "918243576574186239326795481837924165152638947469517823795862314241379658683451792",
+    "givenCount": 28,
+    "score": 77,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 4,
+      "pointing": 4
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 44,
+    "seed": 829,
+    "givens": "020000070708090000390800100200581040000000000010469005002004037000010206070000010",
+    "solution": "621345978758192463394876152236581749549237681817469325162954837485713296973628514",
+    "givenCount": 28,
+    "score": 78,
+    "hardestTechnique": "nakedPair",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "pointing": 3,
+      "nakedPair": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 45,
+    "seed": 493,
+    "givens": "600009430900000000000684009040092600060000090008150070100427000000000005076900002",
+    "solution": "612579438984231567537684129741892653265743891398156274153427986429368715876915342",
+    "givenCount": 28,
+    "score": 84,
+    "hardestTechnique": "pointing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 6,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 46,
+    "seed": 394,
+    "givens": "020070090809003000701904000630000200004060500002000069000601905000300406040090070",
+    "solution": "423576891859213647761984352638759214974162538512438769387641925195327486246895173",
+    "givenCount": 29,
+    "score": 86,
+    "hardestTechnique": "nakedPair",
+    "techniques": {
+      "hiddenSingle": 51,
+      "pointing": 5,
+      "nakedPair": 1,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 47,
+    "seed": 769,
+    "givens": "000400000100950300070082009084009060007000900020800470700590020005076001000001000",
+    "solution": "859463217142957386673182549584739162317624958926815473731598624495276831268341795",
+    "givenCount": 28,
+    "score": 88,
+    "hardestTechnique": "nakedPair",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 4,
+      "pointing": 2,
+      "claiming": 1,
+      "nakedPair": 2
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 48,
+    "seed": 867,
+    "givens": "040000981080043060000000400000600309007504800905002000008000000090310070253000090",
+    "solution": "342756981589143267671289435824671359137594826965832714718925643496318572253467198",
+    "givenCount": 28,
+    "score": 93,
+    "hardestTechnique": "hiddenPair",
+    "techniques": {
+      "hiddenSingle": 48,
+      "nakedSingle": 5,
+      "pointing": 3,
+      "claiming": 2,
+      "hiddenPair": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 49,
+    "seed": 821,
+    "givens": "000180050850090076000000000906700025070000060420003708000000000790050014060079000",
+    "solution": "649187253853294176217635849986741325375928461421563798532416987798352614164879532",
+    "givenCount": 28,
+    "score": 95,
+    "hardestTechnique": "hiddenPair",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 4,
+      "pointing": 2,
+      "hiddenPair": 2,
+      "nakedPair": 1
+    }
+  },
+  {
+    "difficulty": "medium",
+    "number": 50,
+    "seed": 710,
+    "givens": "000009050000003014100620080009000048406000103210000900090064002620500000080700000",
+    "solution": "872419356965873214143625789739251648456987123218346975597164832621538497384792561",
+    "givenCount": 28,
+    "score": 103,
+    "hardestTechnique": "hiddenPair",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "pointing": 4,
+      "nakedPair": 1,
+      "hiddenPair": 2
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 1,
+    "seed": 720,
+    "givens": "003008040060030007005706001007003069002070300390100700700201400800090070050600200",
+    "solution": "973518642164932857285746931547823169612479385398165724736251498821394576459687213",
+    "givenCount": 31,
+    "score": 80,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 2,
+    "seed": 736,
+    "givens": "760000050000420060009005843000007408000030000107200000856300200040098000070000086",
+    "solution": "764813952538429167219765843623957418485136729197284635856371294342698571971542386",
+    "givenCount": 29,
+    "score": 83,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 3,
+    "seed": 348,
+    "givens": "200593000007000509060001002700002050400000008080300007800600070605000900000825006",
+    "solution": "218593764347268519569741832796182453453976128182354697834619275625437981971825346",
+    "givenCount": 28,
+    "score": 83,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 4,
+    "seed": 402,
+    "givens": "000028051008040300600000000010506004064000930200403010000000002009010800480250000",
+    "solution": "943728651178645329652931478317596284864172935295483716731869542529314867486257193",
+    "givenCount": 28,
+    "score": 83,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 5,
+    "seed": 675,
+    "givens": "032009000690010000405000700001930000060401080000086900003000408000040097000300520",
+    "solution": "832679145697514832415823769581932674769451283324786951973265418256148397148397526",
+    "givenCount": 28,
+    "score": 83,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 6,
+    "seed": 828,
+    "givens": "027100940908500200000000000061030005200000001700020680000000000002004109053002870",
+    "solution": "527183946918546237346297518861739425234658791795421683479815362682374159153962874",
+    "givenCount": 28,
+    "score": 83,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 7,
+    "seed": 195,
+    "givens": "000060580180700900602800001000970400000206000009081000200004807004007032037020000",
+    "solution": "973162584185743926642859371326975418418236795759481263261394857894517632537628149",
+    "givenCount": 30,
+    "score": 84,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 48,
+      "nakedSingle": 3,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 8,
+    "seed": 162,
+    "givens": "080500000001040005753092010000205007006080200500104000020950431900020700000007090",
+    "solution": "489571326261348975753692814398265147146789253572134689827956431915423768634817592",
+    "givenCount": 31,
+    "score": 86,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 1,
+      "pointing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 9,
+    "seed": 474,
+    "givens": "401000000600500320000100040070003980000206000049800060060008000052009008000000704",
+    "solution": "481932576697584321523167849276413985815296437349875162164758293752349618938621754",
+    "givenCount": 26,
+    "score": 86,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 54,
+      "nakedSingle": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 10,
+    "seed": 779,
+    "givens": "007000106652040000000800570003018000089000620000920300038007000000030268106000900",
+    "solution": "897352146652741893314896572243618759589473621761925384938267415475139268126584937",
+    "givenCount": 30,
+    "score": 87,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 1,
+      "pointing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 11,
+    "seed": 239,
+    "givens": "001700409000000000200614080170009030950000014040800097030147008000000000705002300",
+    "solution": "561738429487295163293614785178459632952376814346821597639147258824563971715982346",
+    "givenCount": 30,
+    "score": 89,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 48,
+      "nakedSingle": 3,
+      "pointing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 12,
+    "seed": 972,
+    "givens": "002487000000050000340001600098502310000000000014809250009200075000040000000793800",
+    "solution": "962487531871356429345921687698572314523614798714839256439268175287145963156793842",
+    "givenCount": 30,
+    "score": 90,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 1,
+      "nakedPair": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 13,
+    "seed": 751,
+    "givens": "300700604000000070067049500020000900500207003004000020001980230050000000608003001",
+    "solution": "312758694945162378867349512126534987589217463734896125471985236253671849698423751",
+    "givenCount": 28,
+    "score": 90,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "pointing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 14,
+    "seed": 915,
+    "givens": "001200080450008003020700000900020060003000800070090002000006030800900076030005400",
+    "solution": "761253984459618723328749651984321567213567849576894312197486235845932176632175498",
+    "givenCount": 26,
+    "score": 90,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 55,
+      "pointing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 15,
+    "seed": 623,
+    "givens": "082007000607090040000204306020006904000010000304900060509801000070050408000700690",
+    "solution": "482367159637195842915284376721536984896412537354978261569841723273659418148723695",
+    "givenCount": 31,
+    "score": 91,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 1,
+      "pointing": 2,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 16,
+    "seed": 308,
+    "givens": "405000790000006000600503020907001400580000019004900208070309002000200000049000507",
+    "solution": "435182796721496385698573124967821453582734619314965278176359842853247961249618537",
+    "givenCount": 30,
+    "score": 92,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 1,
+      "pointing": 2,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 17,
+    "seed": 218,
+    "givens": "280050004005083600409100000006000000920000048000000500000004806008320400300060071",
+    "solution": "283956714715483692469172385546817923927635148831249567152794836678321459394568271",
+    "givenCount": 28,
+    "score": 93,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "nakedPair": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 18,
+    "seed": 249,
+    "givens": "007000508016003720900270000002090004074000190800040300000059001025800940709000800",
+    "solution": "247916538516483729983275416352791684674538192891642357468359271125867943739124865",
+    "givenCount": 32,
+    "score": 94,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "pointing": 3,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 19,
+    "seed": 117,
+    "givens": "040090006006800709280007400071000002000000000600000150008600015905003800700080040",
+    "solution": "147392586356814729289567431871456392524931678693728154438679215915243867762185943",
+    "givenCount": 28,
+    "score": 94,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "nakedSingle": 1,
+      "pointing": 1,
+      "claiming": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 20,
+    "seed": 673,
+    "givens": "300800000009026008000003194420000600800000009006000057134200000600310800000005003",
+    "solution": "371849526549126738268753194423597681857631249916482357134278965695314872782965413",
+    "givenCount": 28,
+    "score": 95,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "pointing": 2,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 21,
+    "seed": 522,
+    "givens": "000900020000070600030060008003480706001000300608025400700030060004050000090002000",
+    "solution": "467918523289573641135264978923481756541697382678325419752139864314856297896742135",
+    "givenCount": 26,
+    "score": 96,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "nakedSingle": 3,
+      "nakedPair": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 22,
+    "seed": 494,
+    "givens": "100570300050260001706001050608000900000683000007000106080100607300027010001056004",
+    "solution": "142578369853269471796341852628715943419683725537492186285134697364927518971856234",
+    "givenCount": 33,
+    "score": 98,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 48,
+      "pointing": 2,
+      "claiming": 2,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 23,
+    "seed": 631,
+    "givens": "020000008040800010800017003008100040004020500060008200500230004080005030700000050",
+    "solution": "127543968643892715859617423278159346914326587365478291596231874482765139731984652",
+    "givenCount": 27,
+    "score": 100,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 2,
+      "claiming": 1,
+      "xyWing": 1,
+      "nakedSingle": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 24,
+    "seed": 288,
+    "givens": "000800050001040000500009210490000005087010360600000024052600007000070500070008000",
+    "solution": "739821456821546973546739218493267185287415369615983724152694837968372541374158692",
+    "givenCount": 27,
+    "score": 102,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 3,
+      "pointing": 2,
+      "claiming": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 25,
+    "seed": 508,
+    "givens": "060000080070050000000028007024095013600000009590170260900280000000040030040000050",
+    "solution": "269317485478956321135428697824695713617832549593174268956283174782541936341769852",
+    "givenCount": 28,
+    "score": 104,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 1,
+      "nakedPair": 2,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 26,
+    "seed": 1033,
+    "givens": "300000010000098000007354000703000840068000120092000605000721300000640000030000001",
+    "solution": "349276518625198473187354296713562849568439127492817635956721384871643952234985761",
+    "givenCount": 28,
+    "score": 106,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedSingle": 3,
+      "pointing": 4,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 27,
+    "seed": 244,
+    "givens": "000050060609004030000006804026080005007000100500010680304900000050700306070030000",
+    "solution": "748253961619874532235196874126387495487569123593412687364921758952748316871635249",
+    "givenCount": 28,
+    "score": 107,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 4,
+      "pointing": 4,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 28,
+    "seed": 381,
+    "givens": "400718060000009200005240070060000500200000004003000010080072400001400000070381009",
+    "solution": "432718965718659243695243178167834592259167384843925716986572431321496857574381629",
+    "givenCount": 28,
+    "score": 108,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "xWing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 29,
+    "seed": 666,
+    "givens": "008000049000000001000740652900030700100507008007010006479023000600000000850000400",
+    "solution": "768152349524369871391748652985236714146597238237814596479623185613485927852971463",
+    "givenCount": 28,
+    "score": 108,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "xWing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 30,
+    "seed": 875,
+    "givens": "007090400508073100100000003003702540000000000074308900800000005009120804005030200",
+    "solution": "327591468548673192196284753983712546251469387674358921832947615769125834415836279",
+    "givenCount": 30,
+    "score": 115,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "nakedPair": 1,
+      "xWing": 1,
+      "nakedSingle": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 31,
+    "seed": 303,
+    "givens": "004200000900378005320005010200000030700000002080000009030900078800456003000007600",
+    "solution": "574291386961378245328645917245769831719583462683124759436912578897456123152837694",
+    "givenCount": 28,
+    "score": 116,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 4,
+      "claiming": 1,
+      "nakedPair": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 32,
+    "seed": 569,
+    "givens": "071020060004360000020100000050000007006503800800000040000001020000038900040090170",
+    "solution": "371829465594367281628154739452986317716543892839712546985471623167238954243695178",
+    "givenCount": 26,
+    "score": 116,
+    "hardestTechnique": "xWing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "nakedSingle": 3,
+      "pointing": 2,
+      "nakedPair": 1,
+      "xWing": 1,
+      "nakedTriple": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 33,
+    "seed": 321,
+    "givens": "060900000720040800040601002504010000001000700000090301600703080003080067000002030",
+    "solution": "165928473729345816348671592534817629291536748876294351612753984453189267987462135",
+    "givenCount": 28,
+    "score": 118,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 1,
+      "xyWing": 2
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 34,
+    "seed": 958,
+    "givens": "400700000100009070006012008300020700007401200009050004700190500080600003000005007",
+    "solution": "428736195135849672976512348364928751857461239219357864742193586581674923693285417",
+    "givenCount": 28,
+    "score": 119,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "nakedSingle": 1,
+      "pointing": 2,
+      "xWing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 35,
+    "seed": 669,
+    "givens": "010800060005000072003005000500201004004030700100507003000900400850000900040006030",
+    "solution": "719824365485369172623715849537291684294638751168547293376952418851473926942186537",
+    "givenCount": 27,
+    "score": 119,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 3,
+      "nakedPair": 4,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 36,
+    "seed": 912,
+    "givens": "000000000030018200400900803000040150907000406048090000706001008005730090000000000",
+    "solution": "581372964639418275472965813263847159957123486148596732796251348825734691314689527",
+    "givenCount": 26,
+    "score": 119,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 54,
+      "nakedSingle": 1,
+      "pointing": 2,
+      "claiming": 3,
+      "nakedPair": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 37,
+    "seed": 995,
+    "givens": "100200030043008001890000250000006190600090008018300000089000042300900680020003009",
+    "solution": "165279834243568971897134256752486193634791528918325467589617342371942685426853719",
+    "givenCount": 31,
+    "score": 123,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 50,
+      "pointing": 2,
+      "nakedPair": 1,
+      "xWing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 38,
+    "seed": 464,
+    "givens": "059027030000300000020050067970000643000000000165000092290030080000008000040690370",
+    "solution": "659127438417386259823954167972815643384269715165473892296731584731548926548692371",
+    "givenCount": 30,
+    "score": 123,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 47,
+      "pointing": 5,
+      "xyWing": 1,
+      "nakedSingle": 4,
+      "claiming": 1,
+      "nakedPair": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 39,
+    "seed": 415,
+    "givens": "700100000120006008030020070600800400002000700003001006050080020800500094000009005",
+    "solution": "768153249124796538935428671691837452482965713573241986359684127816572394247319865",
+    "givenCount": 26,
+    "score": 123,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 55,
+      "pointing": 1,
+      "xWing": 1,
+      "nakedPair": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 40,
+    "seed": 688,
+    "givens": "200800100030064002040002870400000000000509000000000006069400030700690040004003008",
+    "solution": "295837164837164952641952873458276319316589427972341586169428735783695241524713698",
+    "givenCount": 26,
+    "score": 129,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 5,
+      "nakedSingle": 3,
+      "nakedPair": 2,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 41,
+    "seed": 574,
+    "givens": "000500020072040000035700901040100000093080150000009070904001260000050390080002000",
+    "solution": "469518723172943685835726941246175839793284156518369472954831267621457398387692514",
+    "givenCount": 29,
+    "score": 130,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 52,
+      "pointing": 3,
+      "nakedPair": 1,
+      "xWing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 42,
+    "seed": 956,
+    "givens": "000006005005010067900040800000001034000485000490200000007090002250030100300100000",
+    "solution": "734826915825319467916547823582971634673485291491263578147698352259734186368152749",
+    "givenCount": 27,
+    "score": 130,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 3,
+      "pointing": 3,
+      "claiming": 1,
+      "nakedPair": 1,
+      "nakedTriple": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 43,
+    "seed": 222,
+    "givens": "050000009001900870004007500900008602008000100406200005009700300085003900600000010",
+    "solution": "857461239361952874294387561973518642528674193416239785149726358785143926632895417",
+    "givenCount": 28,
+    "score": 133,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 51,
+      "nakedSingle": 2,
+      "pointing": 2,
+      "claiming": 1,
+      "nakedPair": 1,
+      "xWing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 44,
+    "seed": 562,
+    "givens": "850000400009000750400005009040020387000107000297080060700800001085000600006000038",
+    "solution": "853791426169248753472365819541629387638157942297483165724836591385912674916574238",
+    "givenCount": 30,
+    "score": 139,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 48,
+      "nakedSingle": 3,
+      "pointing": 3,
+      "xyWing": 2,
+      "hiddenPair": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 45,
+    "seed": 721,
+    "givens": "002800006000590020370000010040006500100000007007100090030000078080041000200005600",
+    "solution": "452817936618593724379462815943276581125938467867154392534629178786341259291785643",
+    "givenCount": 26,
+    "score": 139,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 54,
+      "nakedSingle": 1,
+      "pointing": 6,
+      "nakedPair": 1,
+      "hiddenPair": 1,
+      "claiming": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 46,
+    "seed": 1059,
+    "givens": "000500610050003800003002009900020080740050091010080006500100400004200070027009000",
+    "solution": "289547613451693827673812549965721384748356291312984756596178432134265978827439165",
+    "givenCount": 29,
+    "score": 141,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 3,
+      "pointing": 3,
+      "nakedPair": 2,
+      "xWing": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 47,
+    "seed": 600,
+    "givens": "070100008040800000000705490800004005630000047200500006023609000000008030700001060",
+    "solution": "972143658541896273368725491817364925635912847294587316123659784456278139789431562",
+    "givenCount": 28,
+    "score": 153,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 49,
+      "nakedSingle": 4,
+      "pointing": 1,
+      "claiming": 1,
+      "nakedPair": 2,
+      "xWing": 1,
+      "nakedTriple": 1,
+      "xyWing": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 48,
+    "seed": 358,
+    "givens": "000070009000000156052000004260007000001609500000300017400000980928000000600050000",
+    "solution": "146875239897243156352196874264517398731689542589324617415762983928431765673958421",
+    "givenCount": 26,
+    "score": 165,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 55,
+      "pointing": 10,
+      "xyWing": 2
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 49,
+    "seed": 382,
+    "givens": "200007089104000025000001007600010900000904000009060002700200000920000704840600001",
+    "solution": "263457189174896325598321467687512943312984576459763812731245698926138754845679231",
+    "givenCount": 28,
+    "score": 168,
+    "hardestTechnique": "swordfish",
+    "techniques": {
+      "hiddenSingle": 53,
+      "pointing": 3,
+      "xyWing": 2,
+      "claiming": 1,
+      "swordfish": 1
+    }
+  },
+  {
+    "difficulty": "hard",
+    "number": 50,
+    "seed": 967,
+    "givens": "320600004700310009090002000900020410800106002062090003000200030200063007600001048",
+    "solution": "321689574746315829598742361953827416874136952162594783419278635285463197637951248",
+    "givenCount": 32,
+    "score": 188,
+    "hardestTechnique": "xyWing",
+    "techniques": {
+      "hiddenSingle": 48,
+      "pointing": 4,
+      "xWing": 2,
+      "xyWing": 2,
+      "nakedSingle": 1,
+      "nakedPair": 1
+    }
+  }
+]

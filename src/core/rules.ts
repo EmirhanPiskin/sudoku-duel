@@ -1,0 +1,13 @@
+/** Oyun kuralı sabitleri ve süre biçimi — istemci ve sunucu ortak. */
+
+/** Her hint final süreye eklenir. */
+export const HINT_PENALTY_MS = 30_000;
+
+/** 462_000 → "7:42", 3_725_000 → "1:02:05" */
+export function formatDuration(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = String(total % 60).padStart(2, '0');
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+}

@@ -1,0 +1,3 @@
+# Satır sonları her platformda LF — migration checksum'ları (db:migrate) satır sonuna duyarlı olmasın diye de önemli
+* text=auto eol=lf
+*.png binary

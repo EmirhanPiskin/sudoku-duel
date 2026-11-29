@@ -1,0 +1,317 @@
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Kalem işaretleri ve seçim renkleri */
+  --cell-peer: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  --cell-same: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  --cell-sel: color-mix(in srgb, var(--accent) 34%, var(--surface));
+  --line-thin: var(--border);
+  --line-thick: color-mix(in srgb, var(--text) 55%, transparent);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1.25rem;
+  padding: 4px 8px 4px 0;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.penalty {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.iconBtn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+/* ─── Izgara ─────────────────────────────────────────────────────────────── */
+
+.boardWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--line-thick);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.cell {
+  all: unset;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line-thin);
+  border-bottom: 1px solid var(--line-thin);
+  font-size: clamp(1.1rem, 5.6vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  background: var(--surface);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell:nth-child(9n) {
+  border-right: none;
+}
+
+.cell:nth-last-child(-n + 9) {
+  border-bottom: none;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.boxRight {
+  border-right: 2px solid var(--line-thick);
+}
+
+.boxBottom {
+  border-bottom: 2px solid var(--line-thick);
+}
+
+.given {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.entered {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.peer {
+  background: var(--cell-peer);
+}
+
+.same {
+  background: var(--cell-same);
+}
+
+.selected {
+  background: var(--cell-sel);
+}
+
+.notes {
+  position: absolute;
+  inset: 1px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  font-size: clamp(0.5rem, 2.2vw, 0.72rem);
+  line-height: 1;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.notes > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noteHit {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.overlay p {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--text);
+}
+
+/* ─── Kontroller ─────────────────────────────────────────────────────────── */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.tool > span {
+  font-size: 1.125rem;
+  color: var(--text);
+}
+
+.toolOn {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+
+.padKey {
+  padding: 0;
+  aspect-ratio: 0.8;
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  touch-action: manipulation;
+}
+
+.padDone {
+  opacity: 0.35;
+}
+
+.finish {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+}
+
+.message {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hintLine {
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.offline {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--danger);
+}
+
+/* Dokunmatik cihazda klavye kısayolu satırı gereksiz */
+@media (hover: none) {
+  .hintLine {
+    display: none;
+  }
+}
+
+/* ─── Sonuç ──────────────────────────────────────────────────────────────── */
+
+.bigTime {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.linkBtn {
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.linkBtnGhost {
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}

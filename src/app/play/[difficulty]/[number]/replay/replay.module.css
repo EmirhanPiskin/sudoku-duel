@@ -1,0 +1,253 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  --line-thin: var(--border);
+  --line-thick: color-mix(in srgb, var(--text) 55%, transparent);
+  --hint: #8a6fd6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --hint: #b39cf5;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1.25rem;
+  padding: 4px 8px 4px 0;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Telefonda bile iki ızgara yan yana (yarış hissi); tek oyuncuysa tam genişlik */
+.boards {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 10px;
+}
+
+.player {
+  min-width: 0;
+}
+
+.playerHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+}
+
+.name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playerTime {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meta {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ─── Izgara (salt okunur) — yazı boyutu ızgara genişliğine göre (container query) ─── */
+
+.gridWrap {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  aspect-ratio: 1;
+  border: 2px solid var(--line-thick);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line-thin);
+  border-bottom: 1px solid var(--line-thin);
+  font-size: 6.4cqi;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 250ms;
+}
+
+.cell:nth-child(9n) {
+  border-right: none;
+}
+
+.cell:nth-last-child(-n + 9) {
+  border-bottom: none;
+}
+
+.boxRight {
+  border-right: 2px solid var(--line-thick);
+}
+
+.boxBottom {
+  border-bottom: 2px solid var(--line-thick);
+}
+
+.given {
+  font-weight: 650;
+}
+
+.entered {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.hinted {
+  color: var(--hint);
+  background: color-mix(in srgb, var(--hint) 12%, var(--surface));
+}
+
+/* Yanlış rakam: düzeltilene kadar kırmızı (yalnızca replay'de — çözüm ekranında hata göstergesi yok) */
+.wrong {
+  color: var(--danger);
+  font-weight: 650;
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+.last {
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+}
+
+.notes {
+  position: absolute;
+  inset: 1px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  font-size: 2.5cqi;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.notes > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Kontroller ─────────────────────────────────────────────────────────── */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.scrub {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.play {
+  min-width: 110px;
+}
+
+.speeds {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.speed {
+  padding: 6px 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.speedOn {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.legend {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.swLast,
+.swHint,
+.swWrong {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.swLast {
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+  border: 1px solid var(--accent);
+}
+
+.swHint {
+  background: color-mix(in srgb, var(--hint) 12%, var(--surface));
+  border: 1px solid var(--hint);
+}
+
+.swWrong {
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  border: 1px solid var(--danger);
+}
+
+@media (hover: none) {
+  .legend {
+    font-size: 0.6875rem;
+  }
+}

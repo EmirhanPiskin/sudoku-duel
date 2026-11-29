@@ -1,0 +1,68 @@
+.push {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.pushText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.875rem;
+  min-width: 0;
+}
+
+.pushActions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.note {
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.item:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.text {
+  font-size: 0.9375rem;
+}
+
+.when {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Okunmamış: solda vurgu çizgisi + kalın metin (renk tek başına taşımasın) */
+.unread .item {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.unread .text {
+  font-weight: 600;
+}
