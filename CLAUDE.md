@@ -215,7 +215,7 @@ npm run db:migrate       # migration'ları uygula
 npm run db:seed          # 150 bulmacayı yükle (tekrar çalıştırmak güvenli)
 npm run user:create -- emirhan "Emirhan"   # kullanıcı ekle/şifre güncelle (şifre stdin ya da SUDOKU_PASSWORD)
 npm run push:keys        # Web Push VAPID anahtarlarını .env.local'e ekle (bir kez; değiştirmek abonelikleri bozar)
-npm run user:note -- belinay --file not.txt   # hoş geldin notu (UTF-8 dosya; --clear siler, --reset ekranı tekrar gösterir)
+npm run user:note -- belinay --file not.txt   # hoş geldin notu (UTF-8 dosya; --show durumu gösterir, --clear siler, --reset ekranı tekrar)
 npm run user:fresh -- belinay                 # hesabı "hiç girmemiş" yap: denemeler/göz/push/oturum silinir, bildirimler
                                               # okunmamış, hoş geldin tekrar; şifre+not kalır. Sayıları gösterip ad ile onay ister.
                                               # Emirhan canlıda Belinay hesabıyla test ediyor → sürprizden ÖNCE çalıştırılmalı
