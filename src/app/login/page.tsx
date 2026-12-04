@@ -1,19 +1,23 @@
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/server/auth';
-import { Brand } from '@/app/components/brand';
+import { BrandMark } from '@/app/components/brand';
 import { LoginForm } from './login-form';
+import styles from './login.module.css';
 
 export default async function LoginPage() {
   if (await getCurrentUser()) redirect('/');
   return (
-    <main>
-      <div className="stack" style={{ maxWidth: 360, margin: '12vh auto 0' }}>
-        <div>
-          <h1>
-            <Brand size="lg" />
+    <main className={styles.page}>
+      <div className={styles.inner}>
+        <header className={styles.hero}>
+          <span className={styles.markWrap}>
+            <BrandMark size={76} />
+          </span>
+          <h1 className={styles.title}>
+            Sudoku <span className={styles.duel}>Düello</span>
           </h1>
-          <p className="muted" style={{ margin: '4px 0 0' }}>Aynı sudokular, kim daha hızlı?</p>
-        </div>
+          <p className={styles.tagline}>Aynı sudokular, kim daha hızlı?</p>
+        </header>
         <LoginForm />
       </div>
     </main>

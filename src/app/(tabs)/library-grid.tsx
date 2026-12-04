@@ -6,32 +6,20 @@ import { formatDuration } from '@/core/rules';
 import type { PuzzleStandings, StandingEntry } from '@/server/standings';
 import { RevealButton } from '@/app/components/standings';
 import styles from './home.module.css';
+import { outcomeOf, type Outcome } from './outcome';
 
-type Outcome = 'none' | 'open' | 'mine' | 'theirs' | 'won' | 'lost' | 'draw';
-
-/** Kart durumu: çözülmedi / ben çözdüm / o çözdü / ikimiz de (kim kazandı). */
-function outcomeOf(me: StandingEntry | undefined, rivals: StandingEntry[]): Outcome {
-  const iSolved = me?.state === 'solved';
-  const solvedRivals = rivals.filter((r) => r.state === 'solved');
-  if (iSolved && solvedRivals.length) {
-    const best = Math.min(...solvedRivals.map((r) => r.rank ?? Infinity));
-    const mine = me.rank ?? Infinity;
-    return mine < best ? 'won' : mine > best ? 'lost' : 'draw';
-  }
-  if (iSolved) return 'mine';
-  if (solvedRivals.length) return 'theirs';
-  return me?.state === 'open' ? 'open' : 'none';
-}
-
-const BADGE: Partial<Record<Outcome, string>> = {
-  won: '🏆 Kazandın',
+/** Durum hapı — renk tek başına anlam taşımasın diye hep yazılı. */
+const PILL: Partial<Record<Outcome, string>> = {
+  won: 'Kazandın',
   lost: 'Kaybettin',
   draw: 'Berabere',
   open: 'Devam',
+  theirs: 'Sıran!',
+  mine: 'Bekliyor',
 };
 
-function line(e: StandingEntry): string {
-  if (e.state === 'solved') return e.finalTimeMs !== null ? formatDuration(e.finalTimeMs) : 'çözdü';
+function value(e: StandingEntry): string {
+  if (e.state === 'solved') return e.finalTimeMs !== null ? formatDuration(e.finalTimeMs) : '';
   if (e.state === 'open') return 'çözüyor';
   return '—';
 }
@@ -46,25 +34,34 @@ export function LibraryGrid({ initial }: { initial: PuzzleStandings[] }) {
         const me = p.entries.find((e) => e.isMe);
         const rivals = p.entries.filter((e) => !e.isMe);
         const outcome = outcomeOf(me, rivals);
+        const hidden = rivals.some((r) => r.hidden);
+        // Düelloda kazananın süresinin altında kendi renginde çizgi (skor satırıyla aynı dil)
+        const winner = outcome === 'won' ? 'me' : outcome === 'lost' ? 'rival' : null;
         return (
           <div key={p.puzzleId} className={`${styles.card} ${styles[outcome]}`}>
             <Link href={`/play/${p.difficulty}/${p.number}`} prefetch={false} className={styles.cover}>
               <span className={styles.cardHead}>
-                <span className={styles.number}>#{p.number}</span>
-                {BADGE[outcome] && <span className={styles.badge}>{BADGE[outcome]}</span>}
+                <span className={styles.number}>{p.number}</span>
+                {PILL[outcome] && <span className={styles.pill}>{PILL[outcome]}</span>}
               </span>
-              <span className={styles.who}>
-                <span className={styles.whoName}>Sen</span>
-                <span className={styles.whoValue}>{me ? (me.state === 'open' ? 'devam' : line(me)) : '—'}</span>
-              </span>
-              {rivals.map((r) => (
-                <span key={r.userId} className={styles.who}>
-                  <span className={styles.whoName}>{r.displayName}</span>
-                  <span className={styles.whoValue}>{line(r)}</span>
-                </span>
-              ))}
+              {outcome === 'none' ? null : (
+                <>
+                  <span className={styles.who}>
+                    <span className={styles.whoName}>Sen</span>
+                    <span className={`${styles.whoValue} ${winner === 'me' ? styles.winMe : ''}`}>
+                      {me ? (me.state === 'open' ? 'devam' : value(me)) : '—'}
+                    </span>
+                  </span>
+                  {rivals.map((r) => (
+                    <span key={r.userId} className={styles.who}>
+                      <span className={styles.whoName}>{r.displayName}</span>
+                      <span className={`${styles.whoValue} ${winner === 'rival' ? styles.winRival : ''}`}>{value(r)}</span>
+                    </span>
+                  ))}
+                </>
+              )}
             </Link>
-            {rivals.some((r) => r.hidden) && (
+            {hidden && (
               <span className={styles.eyeSlot}>
                 <RevealButton puzzleId={p.puzzleId} onRevealed={update} label="Rakibin süresini göster" />
               </span>

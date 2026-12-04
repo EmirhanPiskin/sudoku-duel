@@ -6,8 +6,11 @@ import { logoutAction } from '@/app/actions';
 import { Brand } from '@/app/components/brand';
 import styles from './home.module.css';
 import { LibraryGrid } from './library-grid';
+import { outcomeOf } from './outcome';
 
-// Kütüphane: seviye sekmeleri + 50 numaralı kart. Veri tek sorguda (getStandings), görünürlük sunucuda süzülmüş.
+const UP_NEXT_LIMIT = 8; // yatay şerit, kaydırılarak görülür
+
+// Kütüphane: sıradakiler + seviye sekmeleri + 50 numaralı kart. Veri tek sorguda (getStandings), görünürlük sunucuda süzülmüş.
 export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
   const user = await requireUser();
   const { d } = await searchParams;
@@ -18,6 +21,19 @@ export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
   const score = headToHead(all);
   const solvedBy = (level: Difficulty) =>
     all.filter((p) => p.difficulty === level && p.entries.some((e) => e.isMe && e.state === 'solved')).length;
+
+  // Sıradakiler: önce yarım bıraktıklarım, sonra rakibin çözüp benim henüz açmadıklarım (seviye + numara sırasıyla)
+  const withOutcome = all.map((p) => ({
+    p,
+    outcome: outcomeOf(
+      p.entries.find((e) => e.isMe),
+      p.entries.filter((e) => !e.isMe),
+    ),
+  }));
+  const open = withOutcome.filter((x) => x.outcome === 'open');
+  const theirs = withOutcome.filter((x) => x.outcome === 'theirs');
+  const upNext = [...open, ...theirs].slice(0, UP_NEXT_LIMIT);
+  const more = open.length + theirs.length - upNext.length;
 
   return (
     <main className="stack">
@@ -40,20 +56,55 @@ export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
         )}
       </div>
 
+      {upNext.length > 0 && (
+        <section aria-labelledby="upnext">
+          <h2 id="upnext" className={styles.sectionTitle}>Sıradakiler</h2>
+          <ul className={styles.upNext}>
+            {upNext.map(({ p, outcome }) => {
+              const rival = p.entries.find((e) => !e.isMe && e.state === 'solved');
+              return (
+                <li key={p.puzzleId}>
+                  <Link href={`/play/${p.difficulty}/${p.number}`} prefetch={false} className={`${styles.upItem} ${styles[outcome]}`}>
+                    <span className={styles.upNum}>{p.number}</span>
+                    <span className={styles.upText}>
+                      <strong>
+                        {DIFFICULTY_LABEL_TR[p.difficulty]} #{p.number}
+                      </strong>
+                      <span className={styles.upSub}>
+                        {outcome === 'open' ? 'Yarım kaldı' : `${rival?.displayName ?? 'Rakip'} çözdü, sıran!`}
+                      </span>
+                    </span>
+                    <span className={styles.upGo} aria-hidden>→</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {more > 0 && <p className={styles.upMore}>+{more} bulmaca daha seni bekliyor</p>}
+        </section>
+      )}
+
       <nav className={styles.tabs} aria-label="Zorluk">
-        {DIFFICULTIES.map((level) => (
-          <Link
-            key={level}
-            href={`/?d=${level}`}
-            className={`${styles.tab} ${level === difficulty ? styles.tabOn : ''}`}
-            aria-current={level === difficulty ? 'page' : undefined}
-          >
-            {DIFFICULTY_LABEL_TR[level]}
-            <span className={styles.tabCount}>
-              {solvedBy(level)}/{all.filter((p) => p.difficulty === level).length}
-            </span>
-          </Link>
-        ))}
+        {DIFFICULTIES.map((level) => {
+          const total = all.filter((p) => p.difficulty === level).length;
+          const mine = solvedBy(level);
+          return (
+            <Link
+              key={level}
+              href={`/?d=${level}`}
+              className={`${styles.tab} ${level === difficulty ? styles.tabOn : ''}`}
+              aria-current={level === difficulty ? 'page' : undefined}
+            >
+              {DIFFICULTY_LABEL_TR[level]}
+              <span className={styles.tabCount}>
+                {mine}/{total}
+              </span>
+              <span className={styles.tabBar} aria-hidden>
+                <span style={{ width: `${total ? (mine / total) * 100 : 0}%` }} />
+              </span>
+            </Link>
+          );
+        })}
       </nav>
 
       {all.length === 0 ? (

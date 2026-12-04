@@ -17,6 +17,9 @@
   --accent-text: #ffffff;
   --me: var(--accent);
   --rival: #c2671b;
+  /* Renkli METİN için koyulaştırılmış tonlar (tintli zeminde ≥4.5:1 ölçüldü); işaretler yukarıdakileri kullanır */
+  --me-text: #2f5fd0;
+  --rival-text: #9a4a0c;
   --hint: #8a6fd6;
   --danger: #b4302a;
   --success: #2e8a57;
@@ -43,6 +46,8 @@
     --accent-strong: #8aa8f4;
     --accent-text: #0d1220;
     --rival: #e76624;
+    --me-text: #8aa8f4;
+    --rival-text: #f0a35e;
     --hint: #b39cf5;
     --danger: #ef7d76;
     --success: #5cc48a;

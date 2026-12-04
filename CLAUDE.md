@@ -268,8 +268,8 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
      arayüz baştan yazılırdı. PWA + Ana Ekrana Ekle ile aynı sonuç. Geniş kitleye açılırsa yeniden düşünülür
      (src/core ve API aynen kullanılır). Belinay iPhone kullanıyor → iOS 16.4+, Safari'den Ana Ekrana Ekle şart.
 
-7. 🔶 Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → ✅ görsel kimlik → ✅
-   oyun ekranı hissi (animasyon, kutlama, tuş boyutu) → kütüphane + giriş ekranı.
+7. ✅ Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → ✅ görsel kimlik → ✅
+   oyun ekranı hissi (animasyon, kutlama, tuş boyutu) → ✅ kütüphane + giriş ekranı.
 
 ### Tasarım notları
 - `src/app/(tabs)/` route group: `/`, `/stats`, `/news` + `layout.tsx` (alt menü `components/tab-bar.tsx`). Oyun ve
@@ -281,8 +281,13 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
   hint = mor `--hint` — modüllerde yeniden tanımlama, genel değişkeni kullan. Köşe `--radius-sm/--radius/--radius-lg`,
   gölge `--shadow-sm/--shadow/--shadow-lg`, ikincil zemin `--surface-2`. Marka: `components/brand.tsx` (ikonun CSS kopyası).
 - Genel `button:hover`/`:active` kuralları `:where()` içinde (özgüllük 0) — modüldeki şeffaf düğmeler maviye boyanmasın.
-- Turuncu METİN açık zeminde zayıf kontrastlı: renk işarette (çizgi, çubuk, kenarlık) kalsın. (Kart rozeti "Kaybettin"
-  hâlâ turuncu metin — kütüphane adımında ele alınacak.)
+- Turuncu/mavi METİN gerekiyorsa `--rival-text` / `--me-text` (tintli zeminde ≥4.5:1 ölçüldü; `#c2671b` metin 3.4:1
+  kalıyordu). `--rival`/`--me` yalnızca işaret (çizgi, çubuk, nokta, kenarlık) için.
+- **Kütüphane:** `outcome.ts` (sunucu + istemci ortak; 'use client' dosyasından sunucuya fonksiyon import edilemez).
+  "Sıradakiler" = yarım kalanlar + rakibin çözüp benim açmadıklarım, yatay kaydırmalı şerit (ızgarayı aşağı itmesin).
+  Kartlar: kenarlık nötr, durum hapta (Kazandın/Kaybettin/Sıran!/Devam/Bekliyor/Berabere), düelloyu kazananın
+  süresinin altında kendi renginde çizgi; kimsenin dokunmadığı kartta yalnızca soluk numara. Sekmelerde ilerleme çubuğu.
+- Giriş: `login/login.module.css` — ortada eğik büyük logo, arka planda hafif mavi/turuncu ışık.
 - **Oyun hissi** (game.tsx/game.module.css "Hissiyat"): rakam yazınca `pop` (her rakamda aynı), hint'te mor parlama,
   "Çözüm hatalı"da ızgara sallanır + kırmızı hap mesaj, ızgara dolunca Bitir nabız atar (doluluk, doğruluk DEĞİL),
   çözünce çapraz dalga + `components/confetti.tsx`. Sonuç kartı başlığı (yalnızca ilk deneme): Kazandın / X daha
