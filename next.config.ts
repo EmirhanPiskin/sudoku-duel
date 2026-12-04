@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   // pg ve web-push yerel Node modülü gibi davranır; paketlenmeden sunucuda yüklensin
   serverExternalPackages: ['pg', 'web-push'],
+  devIndicators: false,
   async headers() {
     return [
       {

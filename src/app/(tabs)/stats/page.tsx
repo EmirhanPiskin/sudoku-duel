@@ -141,9 +141,6 @@ export default async function StatsPage() {
   const rivals = await getHeadToHead(user.id);
   return (
     <main className="stack">
-      <Link href="/" className="muted" style={{ textDecoration: 'none' }}>
-        ← Kütüphane
-      </Link>
       <h1>Kafa kafaya</h1>
       {rivals.length === 0 ? (
         <p className="muted">Henüz rakip yok.</p>

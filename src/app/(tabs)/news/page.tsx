@@ -24,9 +24,6 @@ export default async function NewsPage() {
 
   return (
     <main className="stack">
-      <Link href="/" className="muted" style={{ textDecoration: 'none' }}>
-        ← Kütüphane
-      </Link>
       <h1>Yenilikler</h1>
 
       <PushToggle />

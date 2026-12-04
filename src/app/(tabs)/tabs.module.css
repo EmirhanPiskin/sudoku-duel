@@ -1,0 +1,11 @@
+/* İçerik alt menünün arkasında kalmasın. main zaten 48px + safe-area alt boşluk veriyor;
+   burası yalnızca menünün sabit yüksekliğini (~60px) ekler — safe-area iki kez sayılmasın. */
+.shell {
+  padding-bottom: 64px;
+}
+
+@media (min-width: 700px) {
+  .shell {
+    padding-bottom: 88px;
+  }
+}

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { formatDuration } from '@/core/rules';
 import type { PuzzleStandings, StandingEntry } from '@/server/standings';
-import { RevealButton } from './components/standings';
+import { RevealButton } from '@/app/components/standings';
 import styles from './home.module.css';
 
 type Outcome = 'none' | 'open' | 'mine' | 'theirs' | 'won' | 'lost' | 'draw';
@@ -27,7 +27,7 @@ const BADGE: Partial<Record<Outcome, string>> = {
   won: '🏆 Kazandın',
   lost: 'Kaybettin',
   draw: 'Berabere',
-  open: 'Devam ediyor',
+  open: 'Devam',
 };
 
 function line(e: StandingEntry): string {

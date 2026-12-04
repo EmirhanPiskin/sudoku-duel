@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { DIFFICULTIES, DIFFICULTY_LABEL_TR, type Difficulty } from '@/core/difficulty';
 import { requireUser } from '@/server/auth';
-import { unreadCount } from '@/server/notifications';
 import { getStandings, headToHead } from '@/server/standings';
-import { logoutAction } from './actions';
+import { logoutAction } from '@/app/actions';
 import styles from './home.module.css';
 import { LibraryGrid } from './library-grid';
 
@@ -13,7 +12,7 @@ export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
   const { d } = await searchParams;
   const difficulty: Difficulty = DIFFICULTIES.includes(d as Difficulty) ? (d as Difficulty) : 'easy';
 
-  const [all, unread] = await Promise.all([getStandings(user.id), unreadCount(user.id)]);
+  const all = await getStandings(user.id);
   const rivalName = all[0]?.entries.find((e) => !e.isMe)?.displayName ?? null;
   const score = headToHead(all);
   const solvedBy = (level: Difficulty) =>
@@ -32,20 +31,9 @@ export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
             </Link>
           )}
         </div>
-        <div className={styles.headActions}>
-          <Link
-            href="/news"
-            prefetch={false}
-            className={styles.bell}
-            aria-label={unread ? `Yenilikler, ${unread} okunmamış` : 'Yenilikler'}
-            title="Yenilikler"
-          >
-            🔔{unread > 0 && <span className={styles.badge}>{unread > 9 ? '9+' : unread}</span>}
-          </Link>
-          <form action={logoutAction}>
-            <button type="submit" className="ghost">Çıkış</button>
-          </form>
-        </div>
+        <form action={logoutAction}>
+          <button type="submit" className="ghost">Çıkış</button>
+        </form>
       </div>
 
       <nav className={styles.tabs} aria-label="Zorluk">
