@@ -5,27 +5,106 @@ Hesap/giriş adımlarını sen yaparsın; kod tarafı hazır.
 
 ## 1. Neon — veritabanı
 
-1. https://neon.tech → GitHub ile kaydol → **New project**
-   - Ad: `sudoku-duel` · Postgres sürümü: en yenisi · Bölge: **AWS Europe Central 1 (Frankfurt)**
-2. Proje panelinde **Connect** → iki bağlantı adresini kopyala:
-   - **Pooled** (host'ta `-pooler` geçer) → uygulama kullanır (`DATABASE_URL`)
-   - **Direct** ("Connection pooling" kapalıyken görünen) → yalnızca betikler (`DATABASE_URL_UNPOOLED`)
+Neon = internette duran bir PostgreSQL. Bilgisayarındaki Postgres'in aynısı, sadece Vercel'den erişilebilir.
+(Neon'un ekranları zamanla değişebilir; düğme adları biraz farklıysa en yakın karşılığını seç.)
+
+### 1a. Hesap ve proje
+
+1. https://neon.tech → **Sign up** → **Continue with GitHub** (Vercel'de de GitHub kullanacağız, tek hesap yeter).
+2. Hesap açılınca "Create project" formu gelir (gelmezse sol üstten **New Project**):
+   - **Project name:** `sudoku-duel`
+   - **Postgres version:** varsayılan neyse kalsın (14 ve üstü yeterli)
+   - **Cloud provider:** AWS
+   - **Region:** **AWS Europe Central 1 (Frankfurt)** — önemli: Vercel de Frankfurt'ta olacak
+   - "Neon Auth" vb. ek seçenekler varsa **kapalı** bırak (kendi girişimiz var)
+3. **Create project**. Neon otomatik olarak `neondb` adlı bir veritabanı ve `neondb_owner` adlı bir kullanıcı açar —
+   bunları kullanacağız, ayrıca bir şey oluşturma.
+
+### 1b. İki bağlantı adresi
+
+Proje panelinde sağ üstteki **Connect** düğmesi → "Connect to your database" penceresi:
+
+- Branch `production` (ya da `main`), Database `neondb`, Role `neondb_owner` — varsayılanlar doğru.
+- Şifre `****` görünüyorsa **Show password**'e bas ya da kopyala düğmesini kullan (yıldızlı hâli işe yaramaz).
+- **Connection pooling** anahtarı:
+  - **Açık** → adreste `-pooler` geçer → bu **POOLED** adres. Uygulama (Vercel) bunu kullanacak.
+  - **Kapalı** → `-pooler` yok → bu **DIRECT** adres. Sadece bilgisayarından çalıştıracağın betikler için.
+
+İkisini de kopyala. Şuna benzerler (senin değerlerin farklı olur):
+
+```
+POOLED:  postgresql://neondb_owner:ŞİFRE@ep-xxxx-yyyy-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+DIRECT:  postgresql://neondb_owner:ŞİFRE@ep-xxxx-yyyy.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+```
+
+Adresleri olduğu gibi kullan, sonlarındaki `?sslmode=...` kısmını silme. Bu adresler veritabanının şifresini
+içerir: bir yere kaydet (şifre yöneticisi ya da geçici bir not), kimseyle/sohbete yapıştırma.
+
+> Neon'un ücretsiz katmanında veritabanı ~5 dk kullanılmayınca uyur; uyandıktan sonraki ilk istek ~1 sn sürer. Normal.
 
 ## 2. Şema, bulmacalar, kullanıcılar — kendi bilgisayarından
 
-Kendi terminalinde (PowerShell) — `user:create` şifre soracağı için Claude Code'un `!` satırında değil:
+Neon'daki veritabanı şu an bomboş. Tabloları kuracak, 150 bulmacayı yükleyecek ve ikinizi ekleyeceğiz.
+Bunu **VS Code'un kendi terminalinde** yap (menü: **Terminal → New Terminal**, PowerShell açılır) — Claude Code'un
+`!` satırında değil: orada her komut ayrı bir kabukta çalıştığı için aşağıdaki ayar bir sonraki komuta taşınmaz,
+`user:create` da şifreyi soramaz.
+
+Komutları **tek tek, aynı terminal penceresinde** çalıştır:
 
 ```powershell
 cd C:\Users\emirh\Desktop\sudoku
-$env:DATABASE_URL_UNPOOLED = "<Neon direct adresi>"
-npm run db:migrate          # ilk satır "→ ep-....neon.tech/neondb" olmalı (localhost DEĞİL)
-npm run db:seed             # Bulmacalar: easy 50, medium 50, hard 50
-npm run user:create -- emirhan "Emirhan"
-npm run user:create -- belinay "Belinay"
-Remove-Item Env:DATABASE_URL_UNPOOLED   # yerel çalışmaya dön
+
+# 1) Bu terminal penceresine "betikler Neon'a bağlansın" de — tırnak içine DIRECT adresi yapıştır
+$env:DATABASE_URL_UNPOOLED = "postgresql://neondb_owner:...@ep-xxxx-yyyy.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+
+# 2) Tabloları kur
+npm run db:migrate
 ```
 
-Her betik bağlandığı sunucuyu ilk satırda yazar — canlıyla yereli karıştırmamak için kontrol et.
+Beklenen çıktı — **ilk satır Neon adresi olmalı, `localhost` DEĞİL**:
+
+```
+→ ep-xxxx-yyyy.eu-central-1.aws.neon.tech/neondb
+✓ 001_init.sql
+✓ 002_attempt_active_ms.sql
+✓ 003_puzzle_reveals.sql
+✓ 004_attempt_move_times.sql
+✓ 005_attempt_cell_times.sql
+✓ 006_notifications.sql
+6 migration uygulandı.
+```
+
+İlk satırda `localhost` yazıyorsa dur: 1. komut bu pencerede çalışmamış demektir (yeni pencere açtıysan tekrar çalıştır).
+
+```powershell
+# 3) 150 bulmacayı yükle   →  "Bulmacalar: easy 50, medium 50, hard 50"
+npm run db:seed
+
+# 4) Kullanıcılar — her biri "Şifre:" diye sorar, yaz ve Enter (yazarken ekranda görünür, normal)
+npm run user:create -- emirhan "Emirhan"     # → "Eklendi: emirhan (id 1)"
+npm run user:create -- belinay "Belinay"     # → "Eklendi: belinay (id 2)"
+
+# 5) Bu pencereyi yerel geliştirmeye geri döndür (ya da terminali kapat)
+Remove-Item Env:DATABASE_URL_UNPOOLED
+```
+
+Belinay'ın şifresini sen belirliyorsun; sonra ona söylersin (o isterse aynı komutla değiştiririz).
+Kullanıcı adı küçük harf/rakam/alt çizgi, 3–24 karakter; görünen ad ("Belinay") serbest.
+
+Kontrol: Neon panelinde soldan **Tables** → `puzzles` tablosunda 150, `users` tablosunda 2 satır görmelisin.
+
+### Hata alırsan
+
+| Mesaj | Sebep / çözüm |
+|---|---|
+| İlk satır `→ localhost/sudoku_duel` | `$env:...` satırı bu pencerede çalışmamış — tekrar çalıştır |
+| `password authentication failed` | Şifre yıldızlı (`****`) kopyalanmış — Neon'da Show password / kopyala düğmesi |
+| `getaddrinfo ENOTFOUND` | Adres eksik kopyalanmış — baştan sona tekrar kopyala |
+| `db:migrate` uzun süre bekliyor | Yanlışlıkla POOLED adres verilmiş — DIRECT (`-pooler` olmayan) kullan |
+| `relation "puzzles" does not exist` (seed'de) | Önce `db:migrate` başarılı olmalı |
+
+Bir komutu iki kez çalıştırmak sorun değil: migrate "Şema güncel." der, seed var olan bulmacalara dokunmaz,
+`user:create` aynı kullanıcıda şifreyi günceller.
 
 ## 3. GitHub — kod
 
