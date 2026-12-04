@@ -215,7 +215,10 @@ npm run db:migrate       # migration'ları uygula
 npm run db:seed          # 150 bulmacayı yükle (tekrar çalıştırmak güvenli)
 npm run user:create -- emirhan "Emirhan"   # kullanıcı ekle/şifre güncelle (şifre stdin ya da SUDOKU_PASSWORD)
 npm run push:keys        # Web Push VAPID anahtarlarını .env.local'e ekle (bir kez; değiştirmek abonelikleri bozar)
-npm run user:note -- belinay --file not.txt   # hoş geldin notu (UTF-8 dosya; --show durumu gösterir, --clear siler, --reset ekranı tekrar)
+npm run user:note -- belinay file not.txt     # hoş geldin notu (UTF-8 dosya). Eylemler: show (varsayılan) | file | type | clear | reset
+                                              # DÜZ KELİME: Windows PowerShell'de npm "--" ve "--xxx" bayraklarını yutar,
+                                              # betiğe ulaşmaz (Emirhan'da "--show" notu klavyeden istedi). Betik argümanına
+                                              # asla "--" ile başlayan seçenek tasarlama.
 npm run user:fresh -- belinay                 # hesabı "hiç girmemiş" yap: denemeler/göz/push/oturum silinir, bildirimler
                                               # okunmamış, hoş geldin tekrar; şifre+not kalır. Sayıları gösterip ad ile onay ister.
                                               # Emirhan canlıda Belinay hesabıyla test ediyor → sürprizden ÖNCE çalıştırılmalı

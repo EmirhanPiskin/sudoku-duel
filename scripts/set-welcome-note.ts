@@ -1,31 +1,36 @@
 /**
  * Hoş geldin ekranındaki kişisel notu yazar (ör. Emirhan'ın Belinay'a notu).
  *
- * Çalıştırma:
- *   npm run user:note -- <kullanici_adi> --file not.txt   # ÖNERİLEN: UTF-8 dosyadan (Windows konsolu Türkçe harfleri bozabilir)
- *   npm run user:note -- <kullanici_adi>                  # stdin'den (bitince yeni satırda Ctrl+Z + Enter / Ctrl+D)
- *   npm run user:note -- <kullanici_adi> --show           # şu anki notu ve hoş geldin durumunu göster (değiştirmez)
- *   npm run user:note -- <kullanici_adi> --clear          # notu sil
- *   npm run user:note -- <kullanici_adi> --reset          # hoş geldin ekranını bu kullanıcıya tekrar göster
- * Not komut satırı argümanı olarak alınmaz (kabuk geçmişine düşmesin).
+ * Çalıştırma (eylem DÜZ KELİME — "--show" değil: Windows PowerShell'de npm, `--`'yı ve ardından gelen
+ * "--xxx"leri kendi ayarı sanıp yutuyor, betiğe hiç ulaşmıyor):
+ *   npm run user:note -- <kullanici_adi>                  # = show: notu ve hoş geldin durumunu göster (değiştirmez)
+ *   npm run user:note -- <kullanici_adi> file not.txt     # notu UTF-8 dosyadan yaz (önerilen)
+ *   npm run user:note -- <kullanici_adi> type             # notu klavyeden yaz (bitince Ctrl+Z + Enter / Ctrl+D)
+ *   npm run user:note -- <kullanici_adi> clear            # notu sil
+ *   npm run user:note -- <kullanici_adi> reset            # hoş geldin ekranını tekrar göster
+ * "--file" gibi tireli yazımlar da kabul edilir (bash/cmd'de çalışır). Not argüman olarak alınmaz (kabuk geçmişi).
  */
 import './lib/env';
 import { readFileSync } from 'node:fs';
 import { Client } from 'pg';
 
 const MAX = 1000;
-const [usernameArg, flag, fileArg] = process.argv.slice(2);
-if (!usernameArg || (flag && !['--file', '--show', '--clear', '--reset'].includes(flag))) {
-  console.error('Kullanım: npm run user:note -- <kullanici_adi> [--file not.txt | --show | --clear | --reset]');
+const ACTIONS = ['show', 'file', 'type', 'clear', 'reset'] as const;
+const [usernameArg, actionArg = 'show', fileArg] = process.argv.slice(2);
+const action = actionArg.replace(/^-+/, '').toLowerCase() as (typeof ACTIONS)[number];
+if (!usernameArg || usernameArg.startsWith('-') || !ACTIONS.includes(action)) {
+  console.error('Kullanım: npm run user:note -- <kullanici_adi> [show | file not.txt | type | clear | reset]');
   process.exit(1);
 }
+// Eski kod adları aşağıda "--xxx" ile karşılaştırıyor; tek yerde eşle
+const flag = action === 'type' ? undefined : `--${action}`;
 const username = usernameArg.toLowerCase();
 
 const clean = (s: string) => s.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
 
 async function readNote(): Promise<string> {
   if (flag === '--file') {
-    if (!fileArg) throw new Error('Dosya yolu eksik: --file not.txt');
+    if (!fileArg) throw new Error('Dosya yolu eksik: file not.txt');
     return clean(readFileSync(fileArg, 'utf8'));
   }
   console.log('Notu yaz (bitince yeni satırda Ctrl+Z ve Enter — Windows; Ctrl+D — Mac/Linux):');
@@ -62,7 +67,7 @@ if (flag === '--show') {
     process.exit(1);
   }
   console.log(`${u.display_name} (${username})`);
-  console.log(`  hoş geldin ekranı: ${u.welcomed_at ? `GÖRÜLDÜ (${u.welcomed_at.toLocaleString('tr-TR')}) — tekrar için --reset` : 'henüz görülmedi ✓'}`);
+  console.log(`  hoş geldin ekranı: ${u.welcomed_at ? `GÖRÜLDÜ (${u.welcomed_at.toLocaleString('tr-TR')}) — tekrar göstermek için: reset` : 'henüz görülmedi ✓'}`);
   console.log(u.welcome_note ? `  not (${u.welcome_note.length} karakter):\n---\n${u.welcome_note}\n---` : '  not: YOK');
   process.exit(0);
 }
