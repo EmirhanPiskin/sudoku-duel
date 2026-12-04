@@ -19,6 +19,7 @@ import { duelResult } from '@/core/duel';
 import { nameSuffix } from '@/core/notify';
 import { HINT_PENALTY_MS, formatDuration } from '@/core/rules';
 import { Confetti } from '@/app/components/confetti';
+import { GameSkeleton } from '@/app/components/game-skeleton';
 import { GhostBars, GhostShowButton } from '@/app/components/ghost';
 import { Heatmap } from '@/app/components/heatmap';
 import { RivalLine, StandingsList } from '@/app/components/standings';
@@ -503,7 +504,7 @@ export function Game({ puzzle, initialStandings }: Props) {
 
       <div className={`${styles.boardWrap} ${shake ? styles.shake : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setShake(false)}>
         {phase === 'loading' ? (
-          <div className={styles.overlay}>Yükleniyor…</div>
+          <GameSkeleton inline />
         ) : paused ? (
           <div className={styles.overlay}>
             <span className={styles.pauseIcon} aria-hidden>❚❚</span>

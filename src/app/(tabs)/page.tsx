@@ -64,7 +64,7 @@ export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
               const rival = p.entries.find((e) => !e.isMe && e.state === 'solved');
               return (
                 <li key={p.puzzleId}>
-                  <Link href={`/play/${p.difficulty}/${p.number}`} prefetch={false} className={`${styles.upItem} ${styles[outcome]}`}>
+                  <Link href={`/play/${p.difficulty}/${p.number}`} className={`${styles.upItem} ${styles[outcome]}`}>
                     <span className={styles.upNum}>{p.number}</span>
                     <span className={styles.upText}>
                       <strong>

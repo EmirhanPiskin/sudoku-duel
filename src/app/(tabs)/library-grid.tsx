@@ -39,7 +39,7 @@ export function LibraryGrid({ initial }: { initial: PuzzleStandings[] }) {
         const winner = outcome === 'won' ? 'me' : outcome === 'lost' ? 'rival' : null;
         return (
           <div key={p.puzzleId} className={`${styles.card} ${styles[outcome]}`}>
-            <Link href={`/play/${p.difficulty}/${p.number}`} prefetch={false} className={styles.cover}>
+            <Link href={`/play/${p.difficulty}/${p.number}`} className={styles.cover}>
               <span className={styles.cardHead}>
                 <span className={styles.number}>{p.number}</span>
                 {PILL[outcome] && <span className={styles.pill}>{PILL[outcome]}</span>}
