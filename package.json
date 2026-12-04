@@ -17,6 +17,7 @@
     "db:setup": "tsx scripts/db-setup.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "db:seed": "tsx scripts/db-seed.ts",
+    "db:factory-reset": "tsx scripts/factory-reset.ts",
     "user:create": "tsx scripts/create-user.ts",
     "user:note": "tsx scripts/set-welcome-note.ts",
     "user:fresh": "tsx scripts/fresh-user.ts",

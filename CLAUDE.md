@@ -213,6 +213,10 @@ npm run dev / build      # Next.js
 npm run db:setup         # yerel rol+DB (postgres şifresini sorar), bir kez
 npm run db:migrate       # migration'ları uygula
 npm run db:seed          # 150 bulmacayı yükle (tekrar çalıştırmak güvenli)
+npm run db:factory-reset [-- dene]   # FABRİKA AYARI: tüm denemeler/bildirimler/göz/push/oturumlar TRUNCATE (RESTART
+                                     # IDENTITY, CASCADE yok — yeni tablo bağlanırsa hata verir, listeye bilinçli ekle),
+                                     # herkesin hoş geldin'i sıfır. Kullanıcı/şifre/not/bulmaca kalır. "sifirla" onayı;
+                                     # "dene" uygular + gösterir + GERİ ALIR. Belinay'la paylaşmadan önce canlıda çalıştırılacak.
 npm run user:create -- emirhan "Emirhan"   # kullanıcı ekle/şifre güncelle (şifre stdin ya da SUDOKU_PASSWORD)
 npm run push:keys        # Web Push VAPID anahtarlarını .env.local'e ekle (bir kez; değiştirmek abonelikleri bozar)
 npm run user:note -- belinay file not.txt     # hoş geldin notu (UTF-8 dosya). Eylemler: show (varsayılan) | file | type | clear | reset
