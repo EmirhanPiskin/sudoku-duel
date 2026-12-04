@@ -268,7 +268,7 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
      arayüz baştan yazılırdı. PWA + Ana Ekrana Ekle ile aynı sonuç. Geniş kitleye açılırsa yeniden düşünülür
      (src/core ve API aynen kullanılır). Belinay iPhone kullanıyor → iOS 16.4+, Safari'den Ana Ekrana Ekle şart.
 
-7. 🔶 Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → ✅ görsel kimlik →
+7. 🔶 Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → ✅ görsel kimlik → ✅
    oyun ekranı hissi (animasyon, kutlama, tuş boyutu) → kütüphane + giriş ekranı.
 
 ### Tasarım notları
@@ -283,6 +283,12 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
 - Genel `button:hover`/`:active` kuralları `:where()` içinde (özgüllük 0) — modüldeki şeffaf düğmeler maviye boyanmasın.
 - Turuncu METİN açık zeminde zayıf kontrastlı: renk işarette (çizgi, çubuk, kenarlık) kalsın. (Kart rozeti "Kaybettin"
   hâlâ turuncu metin — kütüphane adımında ele alınacak.)
+- **Oyun hissi** (game.tsx/game.module.css "Hissiyat"): rakam yazınca `pop` (her rakamda aynı), hint'te mor parlama,
+  "Çözüm hatalı"da ızgara sallanır + kırmızı hap mesaj, ızgara dolunca Bitir nabız atar (doluluk, doğruluk DEĞİL),
+  çözünce çapraz dalga + `components/confetti.tsx`. Sonuç kartı başlığı (yalnızca ilk deneme): Kazandın / X daha
+  hızlıydı / Berabere / "Sıra X'te". Fark ekrandaki aşağı yuvarlanmış saniyelerden. Türkçe isim eki: `nameSuffix`
+  (core/notify.ts). Tuşlar ~60px yüksek, kalan adet köşede; 0 kalınca tik YOK (doğru sanılır), yalnızca soluk.
+  Kural: hiçbir animasyon tek bir hücrenin doğru/yanlış olduğunu belli etmez. `prefers-reduced-motion` saygı görür.
 - Ekran görüntüsüyle kontrol: Playwright WebKit, iPhone 14 profili (geçici, scratchpad'de — projeye bağımlılık eklenmedi).
 
 ### Yayın notları

@@ -1,6 +1,22 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { accusativeSuffix, rivalSolvedText } from '../src/core/notify';
+import { accusativeSuffix, nameSuffix, rivalSolvedText } from '../src/core/notify';
+
+test('isim ekleri: ünlü uyumu + sertleşme', () => {
+  const cases: [string, string, string][] = [
+    ['Belinay', "'da", "'dan"],
+    ['Emirhan', "'da", "'dan"],
+    ['Mert', "'te", "'ten"],
+    ['Ece', "'de", "'den"],
+    ['Burak', "'ta", "'tan"],
+    ['Gül', "'de", "'den"],
+    ['İLKAY', "'da", "'dan"],
+  ];
+  for (const [name, loc, abl] of cases) {
+    assert.equal(nameSuffix(name, 'loc'), loc, name);
+    assert.equal(nameSuffix(name, 'abl'), abl, name);
+  }
+});
 
 test('sayı + belirtme hâli eki (Türkçe ünlü uyumu)', () => {
   const cases: [number, string][] = [

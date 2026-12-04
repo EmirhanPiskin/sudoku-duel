@@ -99,6 +99,7 @@
   cursor: pointer;
   background: var(--surface);
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms;
 }
 
 .cell:nth-child(9n) {
@@ -185,6 +186,17 @@
   color: var(--muted);
 }
 
+.pauseIcon {
+  font-size: 1.75rem;
+  color: var(--accent);
+  letter-spacing: -0.1em;
+}
+
+.pauseNote {
+  font-size: 0.875rem;
+  margin-top: -6px;
+}
+
 .overlay p {
   margin: 0;
   font-size: 1.25rem;
@@ -235,14 +247,20 @@
 .pad {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
-  gap: 4px;
+  gap: 5px;
 }
 
+/* Başparmak boyu: telefonda ~38×60 px; kalan adet sağ altta küçük */
 .padKey {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
-  aspect-ratio: 0.8;
-  font-size: clamp(1.1rem, 5vw, 1.5rem);
-  font-weight: 700;
+  height: clamp(52px, 15vw, 64px);
+  font-size: clamp(1.5rem, 7vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1;
   background: var(--surface);
   color: var(--accent);
   border: 1px solid var(--border);
@@ -250,21 +268,68 @@
   touch-action: manipulation;
 }
 
+.padKey:where(:active:not(:disabled)) {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.padLeft {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Not modu: tuşlar kalem gibi — ince, küçük rakam, renkli zemin */
+.padNote .padKey {
+  font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-style: dashed;
+}
+
 .padDone {
-  opacity: 0.35;
+  opacity: 0.3;
 }
 
 .finish {
   width: 100%;
   padding: 14px;
-  font-size: 1rem;
+  font-size: 1.0625rem;
+}
+
+/* Izgara dolu → Bitir hafifçe nabız atar (doluluk, doğruluk değil) */
+.finishReady {
+  animation: ready 1.8s ease-in-out infinite;
+}
+
+@keyframes ready {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
 }
 
 .message {
   margin: 0;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
+}
+
+.messageBad {
+  align-self: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  animation: fadeUp 220ms ease-out;
 }
 
 .hintLine {
@@ -290,6 +355,19 @@
 
 /* ─── Sonuç ──────────────────────────────────────────────────────────────── */
 
+.result {
+  text-align: center;
+  animation: fadeUp 360ms ease-out both;
+}
+
+.headline h2 {
+  font-size: 1.5rem;
+}
+
+.headline .muted {
+  font-size: 0.9375rem;
+}
+
 .bigTime {
   font-size: 2.75rem;
   font-weight: 900;
@@ -301,6 +379,19 @@
   display: flex;
   gap: 8px;
   justify-content: center;
+}
+
+/* Bağlantı ve düğme aynı boyda, eşit genişlikte, tek satır */
+.actionsRow > * {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 8px;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  line-height: 1.2;
 }
 
 .linkBtn {
@@ -319,4 +410,102 @@
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
+}
+
+/* ─── Hissiyat ───────────────────────────────────────────────────────────── */
+
+.digit,
+.pop {
+  display: inline-block;
+}
+
+/* Rakam yazılınca kısa bir zıplama — her rakamda aynı (doğru/yanlış ayırt etmez) */
+.pop {
+  animation: pop 220ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Hint'le açılan hücre: mor parlama (replay'deki hint rengiyle aynı) */
+.hintFlash {
+  position: absolute;
+  inset: 0;
+  background: var(--hint);
+  opacity: 0;
+  pointer-events: none;
+  animation: hintFlash 900ms ease-out;
+}
+
+@keyframes hintFlash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Hatalı kontrol: ızgaranın tamamı sallanır */
+.shake {
+  animation: shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-7px);
+  }
+  40%,
+  60% {
+    transform: translateX(7px);
+  }
+}
+
+/* Çözüm: sol üstten sağ alta çapraz dalga (--d = satır + sütun) */
+.wave .cell {
+  animation: wave 520ms ease-out both;
+  animation-delay: calc(var(--d, 0) * 45ms);
+}
+
+@keyframes wave {
+  0% {
+    background: var(--surface);
+  }
+  35% {
+    background: color-mix(in srgb, var(--accent) 38%, var(--surface));
+    transform: scale(0.92);
+  }
+  100% {
+    background: var(--surface);
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -20,6 +20,18 @@ export function accusativeSuffix(n: number): string {
   return "'i"; // bin
 }
 
+/**
+ * Özel isme bulunma ('da) / ayrılma ('dan) eki: son ünlüye göre a/e, sert ünsüzle (f s t k ç ş h p) bitiyorsa d→t.
+ * Belinay'da, Emirhan'dan, Mert'te, Ece'den. Ünlüsü olmayan isimde (kısaltma) 'e' varsayılır.
+ */
+export function nameSuffix(name: string, kind: 'loc' | 'abl'): string {
+  const lower = name.trim().toLocaleLowerCase('tr');
+  const vowels = [...lower].filter((c) => 'aıoueiöü'.includes(c));
+  const back = 'aıou'.includes(vowels.at(-1) ?? 'e');
+  const hard = 'fstkçşhp'.includes(lower.at(-1) ?? '');
+  return `'${hard ? 't' : 'd'}${back ? 'a' : 'e'}${kind === 'abl' ? 'n' : ''}`;
+}
+
 export interface RivalSolvedFacts {
   actorName: string;
   difficulty: Difficulty;

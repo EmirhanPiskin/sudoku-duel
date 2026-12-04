@@ -15,7 +15,10 @@ import {
   type Move,
 } from '@/core/board';
 import { boxOf, colOf, parseGrid, rowOf } from '@/core/grid';
+import { duelResult } from '@/core/duel';
+import { nameSuffix } from '@/core/notify';
 import { HINT_PENALTY_MS, formatDuration } from '@/core/rules';
+import { Confetti } from '@/app/components/confetti';
 import { GhostBars, GhostShowButton } from '@/app/components/ghost';
 import { Heatmap } from '@/app/components/heatmap';
 import { RivalLine, StandingsList } from '@/app/components/standings';
@@ -43,6 +46,37 @@ interface Clock {
 }
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const WRONG_SOLUTION = 'Çözüm hatalı';
+
+/** Son yazılan rakamın animasyonu. key her yazışta artar → aynı hücreye tekrar yazınca da yeniden oynar. */
+type Pop = { cell: number; key: number; hint: boolean };
+
+/** Sonuç kartının başlığı: düello sonucu ya da "sıra rakipte". Yalnızca ilk denemede. */
+function resultHeadline(standings: PuzzleStandings): { title: string; sub?: string } | null {
+  const me = standings.entries.find((e) => e.isMe);
+  if (!me || me.state !== 'solved' || me.rank === null) return null;
+  const rivals = standings.entries.filter((e) => !e.isMe);
+  const solved = rivals.filter((r) => r.state === 'solved' && r.rank !== null).sort((a, b) => a.rank! - b.rank!);
+  if (!solved.length) {
+    const waiting = rivals[0]?.displayName;
+    return { title: 'Çözdün! 🎉', sub: waiting ? `Sıra ${waiting}${nameSuffix(waiting, 'loc')} — süren onu bekliyor` : undefined };
+  }
+  const best = solved[0];
+  // Fark ekrandaki (aşağı yuvarlanmış) saniyelerden — kullanıcının kafadan yaptığı çıkarmayla tutsun
+  const sec = (ms: number) => Math.floor(ms / 1000);
+  const gap =
+    me.finalTimeMs !== null && best.finalTimeMs !== null
+      ? formatDuration(Math.abs(sec(me.finalTimeMs) - sec(best.finalTimeMs)) * 1000)
+      : null;
+  switch (duelResult(me.rank, best.rank!)) {
+    case 'win':
+      return { title: '🏆 Kazandın!', sub: gap ? `${best.displayName}${nameSuffix(best.displayName, 'abl')} ${gap} daha hızlı` : undefined };
+    case 'loss':
+      return { title: `${best.displayName} daha hızlıydı`, sub: gap ? `Aradaki fark ${gap}` : undefined };
+    default:
+      return { title: 'Berabere!', sub: 'Saniyesi saniyesine aynı' };
+  }
+}
 
 export function Game({ puzzle, initialStandings }: Props) {
   const givens = useMemo(() => parseGrid(puzzle.givens), [puzzle.givens]);
@@ -65,6 +99,18 @@ export function Game({ puzzle, initialStandings }: Props) {
   const [ghosts, setGhosts] = useState<Ghost[]>([]);
   const [ghostHidden, setGhostHidden] = useState(false);
   const [heatmaps, setHeatmaps] = useState<HeatmapPlayer[]>([]);
+  // Hissiyat: yazılan rakam, hatalı kontrolde sallanma, çözüm kutlaması (hiçbiri doğruluk ipucu vermez)
+  const [pop, setPop] = useState<Pop | null>(null);
+  const [shake, setShake] = useState(false);
+  const [celebrate, setCelebrate] = useState(false);
+  const popKey = useRef(0);
+  const placed = (cell: number, hint = false) => setPop({ cell, key: ++popKey.current, hint });
+
+  useEffect(() => {
+    if (!celebrate) return;
+    const id = setTimeout(() => setCelebrate(false), 3000);
+    return () => clearTimeout(id);
+  }, [celebrate]);
 
   // Gizle/göster tercihi cihazda kalsın
   useEffect(() => setGhostHidden(localStorage.getItem('sd-ghost-hidden') === '1'), []);
@@ -238,6 +284,7 @@ export function Game({ puzzle, initialStandings }: Props) {
       commit([{ cell: selected, value: 0, isNote: false }]); // aynı rakama tekrar basmak siler
     } else {
       commit([{ cell: selected, value: d, isNote: false }, ...peerNoteClears(b, selected, d)]);
+      placed(selected);
     }
   }
 
@@ -271,6 +318,7 @@ export function Game({ puzzle, initialStandings }: Props) {
       setBoard(b);
       setHintsUsed(r.hintsUsed);
       setSelected(r.cell);
+      placed(r.cell, true);
       undoRef.current = []; // hint'in yazdığı hücre geri alınamasın
       if (clears.length) commit(clears, false);
       setMessage(null);
@@ -293,9 +341,12 @@ export function Game({ puzzle, initialStandings }: Props) {
         syncRef.current?.dispose();
         syncRef.current = null;
         setSelected(null);
+        setPop(null);
+        setCelebrate(true);
         void refreshStandings(); // artık rakip süresi görünür
       } else {
-        setMessage('Çözüm hatalı');
+        setMessage(WRONG_SOLUTION);
+        setShake(true); // ızgaranın tamamı sallanır — hangi hücre olduğu söylenmez
       }
       applyView(r.view);
     } catch (e) {
@@ -418,6 +469,7 @@ export function Game({ puzzle, initialStandings }: Props) {
   }
 
   const selValue = selected !== null ? board.values[selected] : 0;
+  const headline = phase === 'solved' ? resultHeadline(standings) : null;
 
   return (
     <main className={styles.page}>
@@ -447,16 +499,20 @@ export function Game({ puzzle, initialStandings }: Props) {
           <GhostBars ghosts={ghosts} myFilled={myFilled} myMs={totalMs} onHide={() => setGhostPref(true)} />
         ))}
 
-      <div className={styles.boardWrap}>
+      {celebrate && <Confetti />}
+
+      <div className={`${styles.boardWrap} ${shake ? styles.shake : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setShake(false)}>
         {phase === 'loading' ? (
           <div className={styles.overlay}>Yükleniyor…</div>
         ) : paused ? (
           <div className={styles.overlay}>
+            <span className={styles.pauseIcon} aria-hidden>❚❚</span>
             <p>Duraklatıldı</p>
+            <span className={styles.pauseNote}>Süre durdu, ızgara gizli</span>
             <button onClick={togglePause} disabled={busy}>{busy ? 'Devam ediliyor…' : 'Devam et'}</button>
           </div>
         ) : (
-          <div className={styles.grid} role="grid" aria-label="Sudoku ızgarası">
+          <div className={`${styles.grid} ${celebrate ? styles.wave : ''}`} role="grid" aria-label="Sudoku ızgarası">
             {board.values.map((v, i) => {
               const isSel = i === selected;
               const peer =
@@ -475,16 +531,21 @@ export function Game({ puzzle, initialStandings }: Props) {
               ]
                 .filter(Boolean)
                 .join(' ');
+              const popped = pop?.cell === i && v !== 0 ? pop : null;
               return (
                 <button
                   key={i}
                   className={cls}
+                  style={celebrate ? ({ '--d': rowOf(i) + colOf(i) } as React.CSSProperties) : undefined}
                   onClick={() => setSelected(i)}
                   disabled={phase !== 'playing'}
                   aria-label={`Satır ${rowOf(i) + 1}, sütun ${colOf(i) + 1}${v ? `: ${v}` : ', boş'}`}
                 >
+                  {popped?.hint && <span key={`f${popped.key}`} className={styles.hintFlash} aria-hidden />}
                   {v !== 0 ? (
-                    v
+                    <span key={popped?.key ?? 0} className={popped ? styles.pop : styles.digit}>
+                      {v}
+                    </span>
                   ) : board.notes[i] ? (
                     <span className={styles.notes}>
                       {DIGITS.map((d) => (
@@ -502,7 +563,13 @@ export function Game({ puzzle, initialStandings }: Props) {
       </div>
 
       {phase === 'solved' && view ? (
-        <section className="card stack" style={{ textAlign: 'center' }}>
+        <section className={`card stack ${styles.result}`}>
+          {view.isFirstAttempt && headline && (
+            <div className={styles.headline}>
+              <h2>{headline.title}</h2>
+              {headline.sub && <div className="muted">{headline.sub}</div>}
+            </div>
+          )}
           <div>
             <div className={styles.bigTime}>{formatDuration(view.finalTimeMs ?? 0)}</div>
             <div className="muted">
@@ -544,20 +611,29 @@ export function Game({ puzzle, initialStandings }: Props) {
               <span aria-hidden>💡</span>İpucu +30 sn
             </button>
           </div>
-          <div className={styles.pad}>
-            {DIGITS.map((d) => (
-              <button
-                key={d}
-                className={`${styles.padKey} ${digitCounts[d] >= 9 ? styles.padDone : ''}`}
-                onClick={() => inputDigit(d, noteMode)}
-                disabled={!canEdit}
-              >
-                {d}
-              </button>
-            ))}
+          <div className={`${styles.pad} ${noteMode ? styles.padNote : ''}`}>
+            {DIGITS.map((d) => {
+              const left = Math.max(0, 9 - digitCounts[d]);
+              return (
+                <button
+                  key={d}
+                  className={`${styles.padKey} ${left === 0 ? styles.padDone : ''}`}
+                  onClick={() => inputDigit(d, noteMode)}
+                  disabled={!canEdit}
+                  aria-label={`${d}${noteMode ? ' (not)' : ''}, ${left} kaldı`}
+                >
+                  {d}
+                  {left > 0 && <span className={styles.padLeft} aria-hidden>{left}</span>}
+                </button>
+              );
+            })}
           </div>
-          {message && <p className={styles.message} role="status">{message}</p>}
-          <button className={styles.finish} onClick={submit} disabled={!canEdit || !full}>
+          {message && (
+            <p className={`${styles.message} ${message === WRONG_SOLUTION ? styles.messageBad : ''}`} role="status">
+              {message}
+            </p>
+          )}
+          <button className={`${styles.finish} ${canEdit && full ? styles.finishReady : ''}`} onClick={submit} disabled={!canEdit || !full}>
             {checking ? 'Kontrol ediliyor…' : 'Bitir'}
           </button>
           {syncStatus === 'offline' && <p className={styles.offline} role="status">Bağlantı yok — hamleler bekliyor, süre sunucuda akıyor</p>}
