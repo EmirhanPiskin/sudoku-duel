@@ -257,8 +257,11 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
    - ✅ Kafa kafaya tablo
    - 🔶 Bildirimler — trigger, metin/görünürlük, okundu, abonelik uçları doğrulandı (18 kontrol);
      gerçek push tarayıcıda denenmedi (Chrome'da /news → Aç → Test)
-6. 🔶 Yayına alma — Vercel (fra1) + Neon (Frankfurt) + GitHub (private). Kod hazır ve commit'li; hesap adımları
-   Emirhan'da, rehber: `docs/deploy.md`. Sıfırdan başlanacak (yerel veri taşınmıyor).
+6. 🔶 Yayına alma — **canlı: https://sudoku-duel-five.vercel.app** (Vercel fra1 + Neon Frankfurt, sıfırdan veri).
+   GitHub: `EmirhanPiskin/sudoku-duel` (private). Vercel'in Git import'u "repository couldn't be found" verdi →
+   **Vercel CLI ile yükleniyor** (`npx vercel@latest --prod`; git push otomatik yayına ÇIKMAZ). Rehber: `docs/deploy.md`.
+   Doğrulandı: sayfalar/ikonlar/manifest/sw, fra1, Neon bağlantısı (~250 ms giriş denemesi).
+   Bekleyen: Emirhan ve Belinay'ın canlıda girişi, iPhone'da Ana Ekrana Ekle + push testi.
    - Native mobil uygulama konuşuldu → şimdilik HAYIR: sunucu yine gerekli, iPhone dağıtımı (Apple hesabı/Mac) zor,
      arayüz baştan yazılırdı. PWA + Ana Ekrana Ekle ile aynı sonuç. Geniş kitleye açılırsa yeniden düşünülür
      (src/core ve API aynen kullanılır). Belinay iPhone kullanıyor → iOS 16.4+, Safari'den Ana Ekrana Ekle şart.

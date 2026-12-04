@@ -133,6 +133,19 @@ git push -u origin main
 Bölge `vercel.json`'da `fra1` — veritabanıyla aynı şehir, her hamle isteği birkaç sorgu yaptığı için önemli.
 Bundan sonra `main`'e her `git push` otomatik yayına çıkar.
 
+### Import "The repository couldn't be found" derse → Vercel CLI
+
+Bizde böyle oldu (GitHub izni doğru, başka projeler import edilebiliyor olmasına rağmen). Git'siz yükleme:
+
+```powershell
+npx vercel@latest login     # GitHub ile
+npx vercel@latest           # ilk kurulum: proje adı sudoku-duel, dizin ./, ayarlara dokunma (önizleme yüklemesi)
+# → vercel.com'da Settings → Environment Variables'a yukarıdaki 4 değişken (Production + Preview)
+npx vercel@latest --prod    # canlıya çıkış — sonraki her güncellemede de bu komut
+```
+
+`.vercelignore` yerel `.env*` dosyalarının yüklenmesini engeller. Canlı adres: **https://sudoku-duel-five.vercel.app**
+
 ## 5. Kontrol
 
 - Adresi aç → giriş yap → bir bulmaca aç, birkaç rakam yaz, sayfayı yenile (tahta ve süre korunmalı).
