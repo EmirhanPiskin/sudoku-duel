@@ -19,6 +19,7 @@
     "db:seed": "tsx scripts/db-seed.ts",
     "user:create": "tsx scripts/create-user.ts",
     "user:note": "tsx scripts/set-welcome-note.ts",
+    "user:fresh": "tsx scripts/fresh-user.ts",
     "push:keys": "tsx scripts/push-keys.ts"
   },
   "dependencies": {
