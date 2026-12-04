@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)" />
+    <title>Bağlantı yok · Sudoku Düello</title>
+    <!-- Service worker'ın önbellekten verdiği tek sayfa: dış dosya yok (çevrimdışıyken yüklenemezdi) -->
+    <style>
+      :root { --bg: #f6f4ef; --surface: #fff; --text: #1d1e21; --muted: #6b6e76; --accent: #2f5fd0; color-scheme: light dark; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #16171a; --surface: #212327; --text: #ececee; --muted: #9a9ca3; --accent: #6d93f0; }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+        font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; padding: max(24px, env(safe-area-inset-top)) 28px max(24px, env(safe-area-inset-bottom)); text-align: center; }
+      .mark { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 76px; height: 76px; padding: 12px;
+        border-radius: 20px; background: #2f5fd0; transform: rotate(-6deg); box-shadow: 0 12px 32px rgb(0 0 0 / 0.15);
+        margin-bottom: 10px; }
+      .mark span { border-radius: 4px; background: #fff; animation: blink 1.6s ease-in-out infinite; }
+      .mark span:nth-child(5) { background: #f28a4b; }
+      .mark span:nth-child(2n) { animation-delay: 0.4s; }
+      @keyframes blink { 50% { opacity: 0.45; } }
+      h1 { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+      p { margin: 0; max-width: 300px; color: var(--muted); line-height: 1.5; }
+      button { margin-top: 10px; font: inherit; font-weight: 700; font-size: 1.0625rem; padding: 13px 28px; border: 0;
+        border-radius: 14px; background: var(--accent); color: #fff; cursor: pointer; }
+      button:active { transform: scale(0.96); }
+      @media (prefers-color-scheme: dark) { button { color: #0d1220; } }
+      @media (prefers-reduced-motion: reduce) { .mark span { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <h1>Bağlantı yok 📡</h1>
+      <p>İnternete bağlanınca kaldığın yerden devam edersin.</p>
+      <button onclick="location.reload()">Tekrar dene</button>
+    </main>
+    <script>
+      // İnternet geri gelince kendiliğinden yenile
+      addEventListener('online', () => location.reload());
+    </script>
+  </body>
+</html>

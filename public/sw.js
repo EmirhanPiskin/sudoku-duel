@@ -1,8 +1,41 @@
-// Service worker — şimdilik yalnızca Web Push (çevrimdışı önbellek yok).
+// Service worker — Web Push + çevrimdışı yedek sayfa.
 // Elle yazılmış düz JS: derlenmez, /sw.js olarak olduğu gibi sunulur.
+// Önbellek YALNIZCA offline.html: uygulama sayfaları/API hiç önbelleğe alınmaz (süre ve veri hep sunucudan).
 
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+const CACHE = 'sd-offline-v1'; // offline.html değişirse sürümü artır
+const OFFLINE_URL = '/offline.html';
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.add(new Request(OFFLINE_URL, { cache: 'reload' })))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+      await self.clients.claim();
+    })(),
+  );
+});
+
+// Sayfa açılışı (navigate): önce ağ; ağ yoksa "Bağlantı yok" sayfası. Diğer isteklere (API, RSC, dosyalar) karışmaz.
+self.addEventListener('fetch', (event) => {
+  if (event.request.mode !== 'navigate') return;
+  event.respondWith(
+    (async () => {
+      try {
+        return await fetch(event.request);
+      } catch {
+        return (await caches.match(OFFLINE_URL)) ?? Response.error();
+      }
+    })(),
+  );
+});
 
 self.addEventListener('push', (event) => {
   let data = { title: 'Sudoku Düello', body: '', url: '/news', tag: undefined };

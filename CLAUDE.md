@@ -309,6 +309,13 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
   Kural: hiçbir animasyon tek bir hücrenin doğru/yanlış olduğunu belli etmez. `prefers-reduced-motion` saygı görür.
 - Ekran görüntüsüyle kontrol: Playwright WebKit, iPhone 14 profili (geçici, scratchpad'de — projeye bağımlılık eklenmedi).
 
+- **Çevrimdışı:** `public/sw.js` yalnızca sayfa açılışlarını (navigate) yakalar — önce ağ, olmazsa önbellekteki
+  `public/offline.html` (tek başına HTML, dış dosya yok; internet gelince kendini yeniler). Önbellekte BAŞKA hiçbir şey
+  yok (süre/veri hep sunucudan). offline.html değişirse sw.js'te `CACHE` sürümünü artır. SW artık her sayfada kaydedilir
+  (`components/sw-register.tsx`, yalnızca production).
+- **Açılış ekranı (iOS):** `app/splash/[device]` — build'de statik PNG (ikonun mavisi + 3×3 motif), `splash/devices.ts`
+  iPhone boyut listesi; layout `appleWebApp.startupImage`. iOS yalnızca birebir eşleşen boyutu kullanır, yeni model → listeye ekle.
+
 ### Yayın notları
 - `src/app/icon.tsx` (/icon/32, /192, /512) ve `apple-icon.tsx` (180) `ImageResponse` ile build'de üretilir; çizim `icon-art.tsx`.
 - `vercel.json` → `regions: ["fra1"]`. `package.json` → `engines.node >= 22`.
