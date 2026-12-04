@@ -1,0 +1,9 @@
+# Vercel CLI ile yüklemede gönderilmeyecekler (Git'ten import'ta zaten .gitignore geçerli)
+.env
+.env.*
+!.env.example
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+.vercel
