@@ -612,21 +612,17 @@ export function Game({ puzzle, initialStandings }: Props) {
             </button>
           </div>
           <div className={`${styles.pad} ${noteMode ? styles.padNote : ''}`}>
-            {DIGITS.map((d) => {
-              const left = Math.max(0, 9 - digitCounts[d]);
-              return (
-                <button
-                  key={d}
-                  className={`${styles.padKey} ${left === 0 ? styles.padDone : ''}`}
-                  onClick={() => inputDigit(d, noteMode)}
-                  disabled={!canEdit}
-                  aria-label={`${d}${noteMode ? ' (not)' : ''}, ${left} kaldı`}
-                >
-                  {d}
-                  {left > 0 && <span className={styles.padLeft} aria-hidden>{left}</span>}
-                </button>
-              );
-            })}
+            {DIGITS.map((d) => (
+              <button
+                key={d}
+                className={`${styles.padKey} ${digitCounts[d] >= 9 ? styles.padDone : ''}`}
+                onClick={() => inputDigit(d, noteMode)}
+                disabled={!canEdit}
+                aria-label={noteMode ? `${d} (not)` : String(d)}
+              >
+                {d}
+              </button>
+            ))}
           </div>
           {message && (
             <p className={`${styles.message} ${message === WRONG_SOLUTION ? styles.messageBad : ''}`} role="status">

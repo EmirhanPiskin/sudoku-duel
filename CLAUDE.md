@@ -287,7 +287,7 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
   "Çözüm hatalı"da ızgara sallanır + kırmızı hap mesaj, ızgara dolunca Bitir nabız atar (doluluk, doğruluk DEĞİL),
   çözünce çapraz dalga + `components/confetti.tsx`. Sonuç kartı başlığı (yalnızca ilk deneme): Kazandın / X daha
   hızlıydı / Berabere / "Sıra X'te". Fark ekrandaki aşağı yuvarlanmış saniyelerden. Türkçe isim eki: `nameSuffix`
-  (core/notify.ts). Tuşlar ~60px yüksek, kalan adet köşede; 0 kalınca tik YOK (doğru sanılır), yalnızca soluk.
+  (core/notify.ts). Tuşlar ~60px yüksek; kalan adet GÖSTERİLMEZ (Emirhan istemedi), biten rakam yalnızca soluk.
   Kural: hiçbir animasyon tek bir hücrenin doğru/yanlış olduğunu belli etmez. `prefers-reduced-motion` saygı görür.
 - Ekran görüntüsüyle kontrol: Playwright WebKit, iPhone 14 profili (geçici, scratchpad'de — projeye bağımlılık eklenmedi).
 
