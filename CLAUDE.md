@@ -268,6 +268,16 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
      arayüz baştan yazılırdı. PWA + Ana Ekrana Ekle ile aynı sonuç. Geniş kitleye açılırsa yeniden düşünülür
      (src/core ve API aynen kullanılır). Belinay iPhone kullanıyor → iOS 16.4+, Safari'den Ana Ekrana Ekle şart.
 
+7. 🔶 Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → görsel kimlik →
+   oyun ekranı hissi (animasyon, kutlama, tuş boyutu) → kütüphane + giriş ekranı.
+
+### Tasarım notları
+- `src/app/(tabs)/` route group: `/`, `/stats`, `/news` + `layout.tsx` (alt menü `components/tab-bar.tsx`). Oyun ve
+  replay grubun DIŞINDA (menü yok, kendi ← bağlantıları var). Okunmamış sayısı `sd:unread` olayıyla anında güncellenir.
+- `viewport-fit=cover`; `main` ve oyun/replay sayfaları `env(safe-area-inset-*)` ile boşluk bırakır.
+- CSS modüllerinde sınıf adı çakışmasına dikkat (zil rozeti ve kart rozeti aynı `.badge` idi → kartlar bozuldu).
+- Ekran görüntüsüyle kontrol: Playwright WebKit, iPhone 14 profili (geçici, scratchpad'de — projeye bağımlılık eklenmedi).
+
 ### Yayın notları
 - `src/app/icon.tsx` (/icon/32, /192, /512) ve `apple-icon.tsx` (180) `ImageResponse` ile build'de üretilir; çizim `icon-art.tsx`.
 - `vercel.json` → `regions: ["fra1"]`. `package.json` → `engines.node >= 22`.
