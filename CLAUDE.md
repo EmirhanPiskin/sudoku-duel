@@ -20,7 +20,9 @@ Konuşma dili Türkçe; kod içi yorumlar da Türkçe. Tanımlayıcılar (deği�
     "**{Rakip}'a sor** — bedava": ızgaranın PNG'si (`board-image.ts`, canvas'a çizilir, sorulan kutu turuncu çerçeveli,
     mesaj resmin içinde) Web Share ile paylaşılır → WhatsApp → kişi. Görsel diyalog açılınca hazırlanır (iOS paylaşımı
     tıklama anında dosya ister). Paylaşım yoksa (bilgisayar) indirme + api.whatsapp.com (wa.me emojiyi bozuyor).
-  - "Sor" hiçbir yere kaydedilmez, ceza yok. WhatsApp'a geçince otomatik duraklatma devreye girer → beklerken süre işlemez.
+  - **Panel açılınca süre durur** (sunucuda pause; ızgara da gizlenir — panel açıkken bedava düşünülmesin).
+    Doldur → resume + hint (+30 sn) · Vazgeç/Esc/arka plan → resume · Sor → duraklatılmış kalır, cevap gelince "Devam et".
+  - "Sor" hiçbir yere kaydedilmez, ceza yok.
 - **Not alma** (aday rakamlar / pencil marks) serbest.
 - **Duraklatma var.** Duraklatınca ızgara gizlenir, geçen süre sayılmaz (sunucuda `paused_at`/`resumed_at` olayları).
 - **Sıralamaya ilk deneme sayılır.** Tekrar çözmek serbest, sıralamayı değiştirmez (kişisel en iyi ayrıca tutulabilir).

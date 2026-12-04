@@ -317,10 +317,13 @@ export function Game({ puzzle, initialStandings }: Props) {
   const hintTarget: 'selected' | 'random' =
     selected !== null && !boardRef.current.givens[selected] ? 'selected' : 'random';
 
+  // Panel açılınca süre DURUR (Emirhan istedi) — ızgara da gizlenir, yoksa panel açıkken bedava düşünülürdü.
+  // Doldur → devam + hint (+30 sn); Vazgeç/kapat → devam; Sor → duraklatılmış kalır, cevap gelince "Devam et".
   function openHint() {
     if (!canEdit) return;
     setHintOpen(true);
     setAskFile(null);
+    void pauseNow();
     if (!rivalName) return;
     // Görsel şimdi hazırlanır: iOS paylaşımı tıklama anında, beklemeden dosya ister
     renderBoardImage({
@@ -346,9 +349,20 @@ export function Game({ puzzle, initialStandings }: Props) {
       .catch(() => setMessage('Paylaşılamadı — tekrar dene'));
   }
 
-  async function requestHint() {
+  async function chooseHint() {
+    setHintOpen(false);
+    if (await resumeNow()) await requestHint(true);
+  }
+
+  function dismissHint() {
+    setHintOpen(false);
+    void resumeNow();
+  }
+
+  /** afterResume: panelden geliyor — closure'daki canEdit/paused eski (resume yeni bitti), kontrol atlanır. */
+  async function requestHint(afterResume = false) {
     const sync = syncRef.current;
-    if (!canEdit || !sync) return;
+    if ((!afterResume && !canEdit) || !sync) return;
     setBusy(true);
     try {
       const r = await sync.hint<{ cell: number; value: number; hintsUsed: number }>(selected);
@@ -397,29 +411,39 @@ export function Game({ puzzle, initialStandings }: Props) {
     }
   }
 
-  async function togglePause() {
+  /** Hemen gizle ve saati dondur; sunucu kendi saatiyle kaydeder, yanıtla saat düzelir. */
+  async function pauseNow() {
     const sync = syncRef.current;
-    if (phase !== 'playing' || busy || !sync) return;
-    if (!paused) {
-      // Hemen gizle ve saati dondur; sunucu kendi saatiyle kaydeder, yanıtla saat düzelir
-      setPaused(true);
-      setClock((c) => ({ ms: c.ms + (performance.now() - c.at), at: performance.now(), running: false }));
-      try {
-        applyView(await sync.action<AttemptView>('pause'));
-      } catch (e) {
-        handleSyncFailure(e);
-      }
-    } else {
-      // Devam: ızgara ancak sunucu saati yeniden başlatınca açılır
-      setBusy(true);
-      try {
-        applyView(await sync.action<AttemptView>('resume'));
-      } catch (e) {
-        handleSyncFailure(e);
-      } finally {
-        setBusy(false);
-      }
+    if (!sync) return;
+    setPaused(true);
+    setClock((c) => ({ ms: c.ms + (performance.now() - c.at), at: performance.now(), running: false }));
+    try {
+      applyView(await sync.action<AttemptView>('pause'));
+    } catch (e) {
+      handleSyncFailure(e);
     }
+  }
+
+  /** Devam: ızgara ancak sunucu saati yeniden başlatınca açılır. İstekler sync kuyruğunda sıralı (pause'u geçemez). */
+  async function resumeNow(): Promise<boolean> {
+    const sync = syncRef.current;
+    if (!sync) return false;
+    setBusy(true);
+    try {
+      applyView(await sync.action<AttemptView>('resume'));
+      return true;
+    } catch (e) {
+      handleSyncFailure(e);
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function togglePause() {
+    if (phase !== 'playing' || busy || !syncRef.current) return;
+    if (!paused) await pauseNow();
+    else await resumeNow();
   }
 
   async function playAgain() {
@@ -543,16 +567,13 @@ export function Game({ puzzle, initialStandings }: Props) {
       {celebrate && <Confetti />}
 
       <HintDialog
-        open={hintOpen && canEdit}
+        open={hintOpen && phase === 'playing'}
         target={hintTarget}
         rivalName={rivalName}
         imageReady={askFile !== null}
-        onHint={() => {
-          setHintOpen(false);
-          void requestHint();
-        }}
+        onHint={() => void chooseHint()}
         onAsk={askRival}
-        onClose={() => setHintOpen(false)}
+        onClose={dismissHint}
       />
 
       <div className={`${styles.boardWrap} ${shake ? styles.shake : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setShake(false)}>

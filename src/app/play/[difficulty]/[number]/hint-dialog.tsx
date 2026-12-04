@@ -18,6 +18,10 @@ interface Props {
 /** İpucu öncesi soru: +30 sn'lik ipucu mu, yoksa rakibe WhatsApp'tan sormak mı (ceza yok). */
 export function HintDialog({ open, target, rivalName, imageReady, onHint, onAsk, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Yerel 'close' olayı programla kapatınca da gelir; onClose yalnızca kullanıcı kapattıysa (Esc) çağrılsın —
+  // yoksa "Doldur"dan sonra ikinci bir "vazgeç" (devam isteği) giderdi
+  const openRef = useRef(open);
+  openRef.current = open;
 
   useEffect(() => {
     const d = ref.current;
@@ -30,14 +34,14 @@ export function HintDialog({ open, target, rivalName, imageReady, onHint, onAsk,
     <dialog
       ref={ref}
       className={styles.sheet}
-      onClose={onClose}
+      onClose={() => openRef.current && onClose()}
       onClick={(e) => e.target === e.currentTarget && onClose()} // arka plana dokununca kapan
       aria-labelledby="hint-title"
     >
       <div className={styles.body}>
         <span className={styles.grip} aria-hidden />
         <h2 id="hint-title" className={styles.title}>Takıldın mı? 🙈</h2>
-        <p className={styles.lead}>İki yolun var:</p>
+        <p className={styles.lead}>Süre durdu. İki yolun var:</p>
 
         <button className={styles.option} onClick={onHint} autoFocus>
           <span className={styles.icon} aria-hidden>💡</span>
