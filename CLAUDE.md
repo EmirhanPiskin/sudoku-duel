@@ -232,9 +232,11 @@ Türkçe metinde ikisine de "ipucu" denebildiği için kodda bu ayrım korunmal�
 - Mevcut havuz: Kolay 36–37 rakam (sadece hidden single); Orta 28–32 (çoğu pointing/claiming);
   Zor 26–33 (48/50 XY-Wing, 1 X-Wing, 1 Swordfish). ~1060 seed, ~5 sn.
 
-**Açık soru — "Zor ne kadar zor olsun?"** Emirhan bunu sonra tekrar düşünecek. Seçenekler:
-Zor'u çeşitlendirmek için X-Wing/Swordfish kotası; çözülemeyen (%21) minimal bulmacalardan zincir teknikleriyle
-bir "Zor+" seviyesi; Kolay içi sıralama skorları neredeyse aynı (44–45), sorun değil ama not.
+**Karar — zorluk böyle kalıyor** (Emirhan: "şu anki zor seviyesi iyi"). Zor'dan bir tık zor 10 bulmacalık bir
+"Emirhan seviyesi" konuşuldu, sonra vazgeçildi. Yeniden açılırsa: mevcut 150'lik havuz DEĞİŞMEMELİ (canlıda denemeler
+var) → yeni seviye build-puzzles döngüsüne eklenmez, havuzun son seed'inden (1059) SONRASI ayrı taranır; aday
+= minimal bulmaca, tier 2, birden çok ileri teknik adımı. Not: minimal bulmacaları toplu derecelendirmek yavaş
+(2000 seed > 5 dk sürdü, bitmedi).
 
 ## Veri modeli (db/migrations/001_init.sql)
 
