@@ -3,6 +3,7 @@ import { DIFFICULTIES, DIFFICULTY_LABEL_TR, type Difficulty } from '@/core/diffi
 import { requireUser } from '@/server/auth';
 import { getStandings, headToHead } from '@/server/standings';
 import { logoutAction } from '@/app/actions';
+import { Brand } from '@/app/components/brand';
 import styles from './home.module.css';
 import { LibraryGrid } from './library-grid';
 
@@ -21,19 +22,22 @@ export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
   return (
     <main className="stack">
       <div className="row">
-        <div>
-          <h1>Merhaba, {user.displayName}</h1>
-          {rivalName && (
-            <Link href="/stats" className={styles.score} title="Kafa kafaya skor tablosu">
-              <span>Sen</span> <strong>{score.wins}</strong> – <strong>{score.losses}</strong> <span>{rivalName}</span>
-              {score.draws > 0 && <span className="muted"> · {score.draws} berabere</span>}
-              <span className={styles.scoreMore}> · tablo →</span>
-            </Link>
-          )}
-        </div>
+        <Brand />
         <form action={logoutAction}>
-          <button type="submit" className="ghost">Çıkış</button>
+          <button type="submit" className={`ghost ${styles.logout}`}>Çıkış</button>
         </form>
+      </div>
+
+      <div className={styles.hello}>
+        <h1>Merhaba, {user.displayName}</h1>
+        {rivalName && (
+          <Link href="/stats" className={styles.score} title="Kafa kafaya skor tablosu">
+            <span>Sen</span> <strong className={styles.scoreMe}>{score.wins}</strong> –{' '}
+            <strong className={styles.scoreRival}>{score.losses}</strong> <span>{rivalName}</span>
+            {score.draws > 0 && <span className="muted"> · {score.draws} berabere</span>}
+            <span className={styles.scoreMore}> · tablo →</span>
+          </Link>
+        )}
       </div>
 
       <nav className={styles.tabs} aria-label="Zorluk">

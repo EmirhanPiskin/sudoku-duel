@@ -1,26 +1,55 @@
+/*
+ * Görsel kimlik — tüm sayfaların ortak değişkenleri.
+ * Renk dili: SEN = mavi (--me / --accent), RAKİP = turuncu (--rival), hint = mor (--hint).
+ * Ben/rakip çifti dataviz validate_palette.js ile doğrulandı:
+ *   açık #2f5fd0 / #c2671b (yüzey #fff) · karanlık #6d93f0 / #e76624 (yüzey #212327).
+ * Uygulama ikonu da aynı dili kullanır (icon-art.tsx: mavi zemin, ortada turuncu kutu).
+ */
 :root {
-  --bg: #f7f5f0;
+  --bg: #f6f4ef;
   --surface: #ffffff;
+  --surface-2: #f0ede6; /* ikincil düğme, giriş kutusu, iz (track) */
   --text: #1d1e21;
   --muted: #6b6e76;
-  --border: #e2dfd8;
+  --border: #e4e0d8;
   --accent: #2f5fd0;
+  --accent-strong: #2450b8; /* basılı / hover */
   --accent-text: #ffffff;
+  --me: var(--accent);
+  --rival: #c2671b;
+  --hint: #8a6fd6;
   --danger: #b4302a;
-  --radius: 12px;
+  --success: #2e8a57;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgb(40 32 20 / 0.06);
+  --shadow: 0 1px 2px rgb(40 32 20 / 0.05), 0 4px 16px rgb(40 32 20 / 0.06);
+  --shadow-lg: 0 2px 6px rgb(40 32 20 / 0.06), 0 12px 32px rgb(40 32 20 / 0.1);
+
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17181b;
+    --bg: #16171a;
     --surface: #212327;
+    --surface-2: #2a2c31;
     --text: #ececee;
     --muted: #9a9ca3;
     --border: #33363c;
     --accent: #6d93f0;
+    --accent-strong: #8aa8f4;
     --accent-text: #0d1220;
+    --rival: #e76624;
+    --hint: #b39cf5;
     --danger: #ef7d76;
+    --success: #5cc48a;
+    /* Karanlıkta gölge pek görünmez; derinliği kenarlık taşır */
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.4);
   }
 }
 
@@ -33,7 +62,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* --font-sans: layout.tsx (next/font Nunito) <html> sınıfında tanımlar — burada TANIMLAMA, ezer */
+  font-family: var(--font-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -51,9 +81,17 @@ main {
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
   margin: 0 0 4px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  margin: 0;
 }
 
 .muted {
@@ -63,58 +101,91 @@ h1 {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
   padding: 20px;
 }
 
 label {
   display: block;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 
 input {
   width: 100%;
   font: inherit;
-  padding: 10px 12px;
-  border-radius: 8px;
+  font-size: 1rem; /* iOS 16px altında odaklanınca yakınlaştırır */
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface-2);
   color: var(--text);
+  transition: border-color 120ms, background-color 120ms;
+}
+
+input:focus {
+  background: var(--surface);
+  border-color: var(--accent);
 }
 
 input:focus-visible,
-button:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 button {
   font: inherit;
-  font-weight: 600;
-  padding: 10px 16px;
-  border-radius: 8px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: var(--accent);
   color: var(--accent-text);
   cursor: pointer;
+  transition:
+    transform 90ms ease-out,
+    background-color 120ms,
+    border-color 120ms,
+    color 120ms;
+}
+
+/* Basınca hafifçe çöksün — dokunmatikte geri bildirim */
+button:where(:active:not(:disabled)) {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  /* :where → özgüllük 0; modül sınıfları (.tool, .padKey…) kendi zeminini korusun */
+  button:where(:hover:not(:disabled)) {
+    background: var(--accent-strong);
+  }
 }
 
 button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: default;
 }
 
 button.ghost {
-  background: transparent;
-  color: var(--muted);
+  background: var(--surface);
+  color: var(--text);
   border-color: var(--border);
+}
+
+@media (hover: hover) {
+  button.ghost:where(:hover:not(:disabled)) {
+    background: var(--surface-2);
+  }
 }
 
 .error {
   color: var(--danger);
   font-size: 0.875rem;
+  font-weight: 600;
   margin: 0;
 }
 
@@ -127,4 +198,14 @@ button.ghost {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

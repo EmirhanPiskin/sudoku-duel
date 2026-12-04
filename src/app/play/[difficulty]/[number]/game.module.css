@@ -44,7 +44,7 @@
 
 .time {
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 800;
   font-size: 1.125rem;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .iconBtn {
-  background: transparent;
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
   width: 40px;
@@ -78,9 +78,10 @@
   width: 100%;
   height: 100%;
   border: 2px solid var(--line-thick);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--surface);
+  box-shadow: var(--shadow);
   user-select: none;
   touch-action: manipulation;
 }
@@ -126,13 +127,13 @@
 }
 
 .given {
-  font-weight: 650;
+  font-weight: 800;
   color: var(--text);
 }
 
 .entered {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .peer {
@@ -179,14 +180,15 @@
   justify-content: center;
   gap: 12px;
   border: 2px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--muted);
 }
 
 .overlay p {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: var(--text);
 }
 
@@ -210,10 +212,11 @@
   align-items: center;
   gap: 2px;
   padding: 8px 4px;
-  background: transparent;
+  background: var(--surface);
   color: var(--muted);
   border: 1px solid var(--border);
-  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
   font-size: 0.75rem;
   line-height: 1.2;
 }
@@ -239,10 +242,11 @@
   padding: 0;
   aspect-ratio: 0.8;
   font-size: clamp(1.1rem, 5vw, 1.5rem);
-  font-weight: 500;
+  font-weight: 700;
   background: var(--surface);
   color: var(--accent);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   touch-action: manipulation;
 }
 
@@ -287,8 +291,8 @@
 /* ─── Sonuç ──────────────────────────────────────────────────────────────── */
 
 .bigTime {
-  font-size: 2.5rem;
-  font-weight: 700;
+  font-size: 2.75rem;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
@@ -302,7 +306,7 @@
 .linkBtn {
   font-weight: 600;
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--accent-text);
   text-decoration: none;
@@ -311,7 +315,7 @@
 .linkBtnGhost {
   font-weight: 600;
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;

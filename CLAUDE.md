@@ -268,7 +268,7 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
      arayüz baştan yazılırdı. PWA + Ana Ekrana Ekle ile aynı sonuç. Geniş kitleye açılırsa yeniden düşünülür
      (src/core ve API aynen kullanılır). Belinay iPhone kullanıyor → iOS 16.4+, Safari'den Ana Ekrana Ekle şart.
 
-7. 🔶 Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → görsel kimlik →
+7. 🔶 Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → ✅ görsel kimlik →
    oyun ekranı hissi (animasyon, kutlama, tuş boyutu) → kütüphane + giriş ekranı.
 
 ### Tasarım notları
@@ -276,6 +276,13 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
   replay grubun DIŞINDA (menü yok, kendi ← bağlantıları var). Okunmamış sayısı `sd:unread` olayıyla anında güncellenir.
 - `viewport-fit=cover`; `main` ve oyun/replay sayfaları `env(safe-area-inset-*)` ile boşluk bırakır.
 - CSS modüllerinde sınıf adı çakışmasına dikkat (zil rozeti ve kart rozeti aynı `.badge` idi → kartlar bozuldu).
+- **Görsel kimlik** (globals.css başı): yazı tipi Nunito (next/font, tnum var — saat kaymaz;  <html>
+  sınıfında tanımlı, :root'ta TANIMLAMA yoksa ezer). Renk dili: sen = mavi /, rakip = turuncu ,
+  hint = mor  — modüllerde yeniden tanımlama, genel değişkeni kullan. Köşe ,
+  gölge , ikincil zemin . Marka:  (ikonun CSS kopyası).
+- Genel  kuralları  içinde (özgüllük 0) — modüldeki şeffaf düğmeler maviye boyanmasın.
+- Turuncu METİN açık zeminde zayıf kontrastlı: renk işarette (çizgi, çubuk, kenarlık) kalsın. (Kart rozeti "Kaybettin"
+  hâlâ turuncu metin — kütüphane adımında ele alınacak.)
 - Ekran görüntüsüyle kontrol: Playwright WebKit, iPhone 14 profili (geçici, scratchpad'de — projeye bağımlılık eklenmedi).
 
 ### Yayın notları

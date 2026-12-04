@@ -11,6 +11,7 @@
   background: var(--surface);
   border-top: 1px solid var(--border);
   box-shadow: 0 -4px 16px rgb(0 0 0 / 0.04);
+  font-family: inherit;
 }
 
 .tab {
@@ -36,7 +37,7 @@
 
 .label {
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0.01em;
 }
 
@@ -67,7 +68,8 @@
     width: 420px;
     transform: translateX(-50%);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
     padding: 6px 8px;
   }
 }

@@ -8,13 +8,6 @@
   gap: 14px;
   --line-thin: var(--border);
   --line-thick: color-mix(in srgb, var(--text) 55%, transparent);
-  --hint: #8a6fd6;
-}
-
-@media (prefers-color-scheme: dark) {
-  .page {
-    --hint: #b39cf5;
-  }
 }
 
 .top {
@@ -92,7 +85,7 @@
   grid-template-columns: repeat(9, 1fr);
   aspect-ratio: 1;
   border: 2px solid var(--line-thick);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--surface);
 }
@@ -126,7 +119,7 @@
 }
 
 .given {
-  font-weight: 650;
+  font-weight: 800;
 }
 
 .entered {

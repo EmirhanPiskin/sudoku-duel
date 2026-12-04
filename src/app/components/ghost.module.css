@@ -5,15 +5,10 @@
   gap: 6px;
   padding: 10px 36px 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
-  --ghost: #8a6fd6;
-}
-
-@media (prefers-color-scheme: dark) {
-  .box {
-    --ghost: #b39cf5;
-  }
+  box-shadow: var(--shadow-sm);
+  --ghost: var(--hint);
 }
 
 .row {

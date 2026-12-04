@@ -1,3 +1,12 @@
+.logout {
+  padding: 6px 14px;
+  font-size: 0.875rem;
+}
+
+.hello {
+  margin-top: 20px !important;
+}
+
 .score {
   display: inline-block;
   margin: 2px 0 0;
@@ -17,6 +26,18 @@
 
 .score strong {
   font-size: 1.125rem;
+  font-weight: 800;
+}
+
+/* Renk metinde değil, altındaki çizgide (turuncu metin açık zeminde okunaksız kalır) */
+.scoreMe,
+.scoreRival {
+  padding: 0 1px;
+  box-shadow: inset 0 -3px 0 var(--me);
+}
+
+.scoreRival {
+  box-shadow: inset 0 -3px 0 var(--rival);
 }
 
 /* ─── Sekmeler ───────────────────────────────────────────────────────────── */
@@ -26,9 +47,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
 }
 
 .tab {
@@ -36,22 +56,31 @@
   flex-direction: column;
   align-items: center;
   padding: 8px 4px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 800;
+  transition: background-color 150ms, color 150ms;
   line-height: 1.2;
 }
 
 .tabOn {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Karanlıkta yüzey izden koyu kalıyor — seçili sekme bir ton açık olsun */
+  .tabOn {
+    background: #3a3d44;
+  }
 }
 
 .tabCount {
   font-size: 0.75rem;
-  font-weight: 500;
-  opacity: 0.85;
+  font-weight: 600;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -64,17 +93,16 @@
 }
 
 .card {
-  --rival: #c2671b;
   position: relative;
-  border-radius: 10px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 90ms ease-out, border-color 120ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  .card {
-    --rival: #f0a35e;
-  }
+.card:active {
+  transform: scale(0.97);
 }
 
 .cover {
@@ -93,8 +121,10 @@
   outline-offset: 2px;
 }
 
-.card:hover {
-  border-color: var(--accent);
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--accent);
+  }
 }
 
 .cardHead {
@@ -106,13 +136,13 @@
 }
 
 .number {
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .badge {
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -132,7 +162,7 @@
 
 .whoValue {
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 

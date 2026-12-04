@@ -1,0 +1,40 @@
+.mark {
+  --s: 24px;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--s) * 0.06);
+  width: var(--s);
+  height: var(--s);
+  padding: calc(var(--s) * 0.16);
+  border-radius: calc(var(--s) * 0.26);
+  background: #2f5fd0; /* ikonla aynı — temaya göre değişmez */
+  flex-shrink: 0;
+}
+
+.mark > span {
+  border-radius: calc(var(--s) * 0.05);
+  background: #fff;
+}
+
+.mark > .center {
+  background: #f28a4b;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.duel {
+  color: var(--rival);
+}
+
+.lg {
+  gap: 12px;
+  font-size: 1.75rem;
+}

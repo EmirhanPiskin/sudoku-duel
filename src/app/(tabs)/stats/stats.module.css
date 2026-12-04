@@ -1,19 +1,15 @@
 /*
- * İki kategori (ben / rakip) — dataviz validate_palette.js ile doğrulandı:
- *   açık: #2f5fd0 / #c2671b (yüzey #fff) · karanlık: #6d93f0 / #e76624 (yüzey #212327)
+ * İki kategori (ben / rakip): globals.css'teki --me / --rival (doğrulanmış çift).
  * Renkler yalnızca işarette (çubuk); metin her zaman metin rengiyle.
  */
 .hero {
-  --me: #2f5fd0;
-  --them: #c2671b;
+  --them: var(--rival);
   --draw: #b9b6ae;
   text-align: center;
 }
 
 @media (prefers-color-scheme: dark) {
   .hero {
-    --me: #6d93f0;
-    --them: #e76624;
     --draw: #55585e;
   }
 }
@@ -38,8 +34,8 @@
 }
 
 .heroNum {
-  font-size: 3rem;
-  font-weight: 750;
+  font-size: 3.25rem;
+  font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
