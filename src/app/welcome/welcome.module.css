@@ -1,0 +1,314 @@
+/* Tam ekran; alt menü yok (tabs grubunun dışında). Arka planda girişteki gibi mavi/turuncu ışık. */
+.page {
+  position: relative;
+  max-width: none;
+  height: 100dvh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 40% at 10% 0%, color-mix(in srgb, var(--me) 14%, transparent), transparent),
+    radial-gradient(60% 35% at 100% 100%, color-mix(in srgb, var(--rival) 12%, transparent), transparent),
+    var(--bg);
+}
+
+.skip {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 5;
+}
+
+.skipBtn {
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* Yatay kaydırma: her sayfa bir ekran genişliği, parmakla bırakınca sayfaya oturur */
+.track {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  max-width: 100%;
+  padding: max(56px, calc(env(safe-area-inset-top) + 44px)) max(24px, env(safe-area-inset-right)) 24px
+    max(24px, env(safe-area-inset-left));
+}
+
+.slide > * {
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+/* ─── 1: karşılama ─────────────────────────────────────────────────────── */
+
+.markPop {
+  display: flex;
+  justify-content: center;
+  animation: pop 700ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.markPop > span {
+  border-radius: 26px;
+  box-shadow: var(--shadow-lg);
+  transform: rotate(-6deg);
+}
+
+.hello {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  animation: rise 500ms ease-out 150ms both;
+}
+
+.name {
+  color: var(--accent);
+}
+
+.lead {
+  margin: 0;
+  text-align: center;
+  font-size: 1.0625rem;
+  color: var(--muted);
+  animation: rise 500ms ease-out 300ms both;
+}
+
+.lead strong {
+  color: var(--text);
+}
+
+/* Kişisel not: kağıt hissi, hafif eğik */
+.note {
+  margin: 8px auto 0;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--rival) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--rival) 30%, var(--border));
+  box-shadow: var(--shadow);
+  rotate: -1deg; /* transform değil — rise animasyonu transform'u sıfırlıyor */
+  animation: rise 500ms ease-out 500ms both;
+}
+
+.note figcaption {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--rival-text);
+  margin-bottom: 6px;
+}
+
+.note blockquote {
+  margin: 0;
+  white-space: pre-wrap; /* satır sonları korunsun */
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* ─── 2–3: listeler ────────────────────────────────────────────────────── */
+
+.title {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+.itemIcon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: 1.375rem;
+}
+
+.item strong {
+  display: block;
+  font-weight: 800;
+}
+
+.itemText {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  line-height: 1.35;
+}
+
+.statNum {
+  flex-shrink: 0;
+  min-width: 52px;
+  font-size: 2.25rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--rival-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── 4: başla ─────────────────────────────────────────────────────────── */
+
+.install {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--me) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--me) 30%, var(--border));
+}
+
+.install ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.key {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.installNote {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.primary {
+  padding: 16px;
+  font-size: 1.125rem;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.secondary {
+  padding: 12px;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ─── Alt çubuk: noktalar + ileri ──────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px max(24px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+  transition: width 200ms ease, background-color 200ms;
+}
+
+.dotOn {
+  width: 24px;
+  background: var(--accent);
+}
+
+.next {
+  padding: 12px 20px;
+  border-radius: var(--radius);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

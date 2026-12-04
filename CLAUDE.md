@@ -33,6 +33,11 @@ Konuşma dili Türkçe; kod içi yorumlar da Türkçe. Tanımlayıcılar (deği�
   - Göz yalnızca rakip çözmüşse basılabilir.
   - "👁 Rakibin süresini görerek çözdü" notu **gösterilmeyecek** (karar verildi). Veri yine tutuluyor (`opponent_revealed`).
 - **Otomatik duraklatma:** sekme gizlenince, sayfa kapanınca ya da oyun ekranından çıkınca oyun duraklar.
+- **Hoş geldin ekranı** (Belinay'a sürpriz için, herkese bir kez): ilk girişte kütüphane `/welcome`'a yönlendirir
+  (`users.welcomed_at`, 007 — DB'de, çünkü iOS'ta Safari ile ana ekran uygulamasının depolaması ayrı). 4 kaydırmalı
+  sayfa: konfeti + rakibin kişisel notu (`users.welcome_note`, CLI ile yazılır — özel metin repoya girmez) · kurallar ·
+  düello ("X şimdiden N bulmaca çözdü") · Ana Ekrana Ekle adımları + "Kolay #1 ile başla". Bildirimler önemsiz
+  (Emirhan: "gitmese de olur") — hoş geldin ekranında bildirim izni istenmiyor.
 
 ### Ekstralar (yapılacak)
 - **Ghost modu:** önce çözenin ilerleme çubuğu, ikinci çözene yan tarafta.
@@ -210,6 +215,7 @@ npm run db:migrate       # migration'ları uygula
 npm run db:seed          # 150 bulmacayı yükle (tekrar çalıştırmak güvenli)
 npm run user:create -- emirhan "Emirhan"   # kullanıcı ekle/şifre güncelle (şifre stdin ya da SUDOKU_PASSWORD)
 npm run push:keys        # Web Push VAPID anahtarlarını .env.local'e ekle (bir kez; değiştirmek abonelikleri bozar)
+npm run user:note -- belinay --file not.txt   # hoş geldin notu (UTF-8 dosya; --clear siler, --reset ekranı tekrar gösterir)
 ```
 
 ### Terminoloji — karıştırma

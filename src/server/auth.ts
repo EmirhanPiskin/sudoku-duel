@@ -15,6 +15,7 @@ export interface User {
   id: string; // BIGINT → node-postgres string döndürür
   username: string;
   displayName: string;
+  welcomed: boolean; // hoş geldin ekranını gördü mü (007) — kütüphane ek sorgu yapmadan yönlendirsin
 }
 
 const sha256 = (token: string) => createHash('sha256').update(token).digest();
@@ -59,13 +60,13 @@ export async function logout(): Promise<void> {
 export async function getCurrentUser(): Promise<User | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  const row = await queryOne<{ id: string; username: string; display_name: string }>(
-    `SELECT u.id, u.username, u.display_name
+  const row = await queryOne<{ id: string; username: string; display_name: string; welcomed: boolean }>(
+    `SELECT u.id, u.username, u.display_name, u.welcomed_at IS NOT NULL AS welcomed
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = $1 AND s.expires_at > now()`,
     [sha256(token)],
   );
-  return row && { id: row.id, username: row.username, displayName: row.display_name };
+  return row && { id: row.id, username: row.username, displayName: row.display_name, welcomed: row.welcomed };
 }
 
 /** Sayfalarda: oturum yoksa /login'e yönlendirir. */

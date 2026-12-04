@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { DIFFICULTIES, DIFFICULTY_LABEL_TR, type Difficulty } from '@/core/difficulty';
 import { requireUser } from '@/server/auth';
 import { getStandings, headToHead } from '@/server/standings';
@@ -13,6 +14,7 @@ const UP_NEXT_LIMIT = 8; // yatay şerit, kaydırılarak görülür
 // Kütüphane: sıradakiler + seviye sekmeleri + 50 numaralı kart. Veri tek sorguda (getStandings), görünürlük sunucuda süzülmüş.
 export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
   const user = await requireUser();
+  if (!user.welcomed) redirect('/welcome'); // ilk giriş: hoş geldin ekranı (bir kez)
   const { d } = await searchParams;
   const difficulty: Difficulty = DIFFICULTIES.includes(d as Difficulty) ? (d as Difficulty) : 'easy';
 
