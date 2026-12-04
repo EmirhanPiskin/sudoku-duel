@@ -28,6 +28,8 @@ import type { Ghost } from '@/server/ghost';
 import type { HeatmapPlayer } from '@/server/heatmap';
 import type { PuzzleStandings } from '@/server/standings';
 import styles from './game.module.css';
+import { renderBoardImage, shareBoardImage } from './board-image';
+import { HintDialog } from './hint-dialog';
 import { ApiFailure, createSync, postJson, type Sync, type SyncStatus } from './sync';
 
 interface Props {
@@ -101,6 +103,8 @@ export function Game({ puzzle, initialStandings }: Props) {
   const [ghostHidden, setGhostHidden] = useState(false);
   const [heatmaps, setHeatmaps] = useState<HeatmapPlayer[]>([]);
   // Hissiyat: yazılan rakam, hatalı kontrolde sallanma, çözüm kutlaması (hiçbiri doğruluk ipucu vermez)
+  const [hintOpen, setHintOpen] = useState(false);
+  const [askFile, setAskFile] = useState<File | null>(null);
   const [pop, setPop] = useState<Pop | null>(null);
   const [shake, setShake] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
@@ -307,6 +311,41 @@ export function Game({ puzzle, initialStandings }: Props) {
 
   // ─── Sunucu işlemleri ──────────────────────────────────────────────────────
 
+  // ─── İpucu sorusu: +30 sn'lik ipucu mu, rakibe sormak mı ──────────────────
+
+  const rivalName = standings.entries.find((e) => !e.isMe)?.displayName ?? null;
+  const hintTarget: 'selected' | 'random' =
+    selected !== null && !boardRef.current.givens[selected] ? 'selected' : 'random';
+
+  function openHint() {
+    if (!canEdit) return;
+    setHintOpen(true);
+    setAskFile(null);
+    if (!rivalName) return;
+    // Görsel şimdi hazırlanır: iOS paylaşımı tıklama anında, beklemeden dosya ister
+    renderBoardImage({
+      board: boardRef.current,
+      selected: hintTarget === 'selected' ? selected : null,
+      label: puzzle.label,
+      elapsed: formatDuration(totalMs),
+    })
+      .then(setAskFile)
+      .catch((e) => console.warn('görsel hazırlanamadı', e));
+  }
+
+  function askRival() {
+    if (!askFile || !rivalName) return;
+    setHintOpen(false);
+    const text = `Sudoku Düello · ${puzzle.label} — takıldım, yardım et! (görsel indirildi, ekle)`;
+    shareBoardImage(askFile, text)
+      .then((r) => {
+        if (r === 'shared') setMessage(`📸 Gönderildi — bakalım ${rivalName} ne diyecek 👀`);
+        // Bilgisayar: paylaşım menüsü yok → görsel indirildi, WhatsApp Web açıldı; ekleyip göndermek kullanıcıda
+        if (r === 'fallback') setMessage('📸 Görsel indirildi — WhatsApp’ta sohbete ekleyip gönder');
+      })
+      .catch(() => setMessage('Paylaşılamadı — tekrar dene'));
+  }
+
   async function requestHint() {
     const sync = syncRef.current;
     if (!canEdit || !sync) return;
@@ -393,6 +432,7 @@ export function Game({ puzzle, initialStandings }: Props) {
 
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
   keyRef.current = (e: KeyboardEvent) => {
+    if (hintOpen) return; // diyalog açıkken klavye ona ait (Esc kapatır)
     if (e.ctrlKey && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       undo();
@@ -502,6 +542,19 @@ export function Game({ puzzle, initialStandings }: Props) {
 
       {celebrate && <Confetti />}
 
+      <HintDialog
+        open={hintOpen && canEdit}
+        target={hintTarget}
+        rivalName={rivalName}
+        imageReady={askFile !== null}
+        onHint={() => {
+          setHintOpen(false);
+          void requestHint();
+        }}
+        onAsk={askRival}
+        onClose={() => setHintOpen(false)}
+      />
+
       <div className={`${styles.boardWrap} ${shake ? styles.shake : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setShake(false)}>
         {phase === 'loading' ? (
           <GameSkeleton inline />
@@ -608,8 +661,8 @@ export function Game({ puzzle, initialStandings }: Props) {
             >
               <span aria-hidden>✎</span>Not {noteMode ? 'açık' : 'kapalı'}
             </button>
-            <button className={styles.tool} onClick={requestHint} disabled={!canEdit}>
-              <span aria-hidden>💡</span>İpucu +30 sn
+            <button className={styles.tool} onClick={openHint} disabled={!canEdit}>
+              <span aria-hidden>💡</span>İpucu
             </button>
           </div>
           <div className={`${styles.pad} ${noteMode ? styles.padNote : ''}`}>

@@ -16,6 +16,11 @@ Konuşma dili Türkçe; kod içi yorumlar da Türkçe. Tanımlayıcılar (deği�
 - **Bitirince kontrol:** çözüm yanlışsa "Çözüm hatalı" mesajı, hangi hücre olduğu söylenmez, süre akmaya devam eder.
   Başarısız kontrol için **ek ceza yok**.
 - **İpucu (hint) = +30 sn.** Seçili hücrenin doğru değerini açar; seçili hücre yoksa rastgele boş hücreyi.
+  - İpucu düğmesi önce SORAR (`hint-dialog.tsx`, Emirhan istedi, esprili ton): "Kutuyu doldur (+30 sn)" ya da
+    "**{Rakip}'a sor** — bedava": ızgaranın PNG'si (`board-image.ts`, canvas'a çizilir, sorulan kutu turuncu çerçeveli,
+    mesaj resmin içinde) Web Share ile paylaşılır → WhatsApp → kişi. Görsel diyalog açılınca hazırlanır (iOS paylaşımı
+    tıklama anında dosya ister). Paylaşım yoksa (bilgisayar) indirme + api.whatsapp.com (wa.me emojiyi bozuyor).
+  - "Sor" hiçbir yere kaydedilmez, ceza yok. WhatsApp'a geçince otomatik duraklatma devreye girer → beklerken süre işlemez.
 - **Not alma** (aday rakamlar / pencil marks) serbest.
 - **Duraklatma var.** Duraklatınca ızgara gizlenir, geçen süre sayılmaz (sunucuda `paused_at`/`resumed_at` olayları).
 - **Sıralamaya ilk deneme sayılır.** Tekrar çözmek serbest, sıralamayı değiştirmez (kişisel en iyi ayrıca tutulabilir).

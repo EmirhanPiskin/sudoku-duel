@@ -16,6 +16,15 @@ test('isim ekleri: ünlü uyumu + sertleşme', () => {
     assert.equal(nameSuffix(name, 'loc'), loc, name);
     assert.equal(nameSuffix(name, 'abl'), abl, name);
   }
+  const dative: [string, string][] = [
+    ['Emirhan', "'a"],
+    ['Belinay', "'a"],
+    ['Mert', "'e"],
+    ['Ece', "'ye"],
+    ['Burcu', "'ya"],
+    ['Gül', "'e"],
+  ];
+  for (const [name, dat] of dative) assert.equal(nameSuffix(name, 'dat'), dat, name);
 });
 
 test('sayı + belirtme hâli eki (Türkçe ünlü uyumu)', () => {
