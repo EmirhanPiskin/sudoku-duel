@@ -292,7 +292,7 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
    - ✅ Kafa kafaya tablo
    - 🔶 Bildirimler — trigger, metin/görünürlük, okundu, abonelik uçları doğrulandı (18 kontrol);
      gerçek push tarayıcıda denenmedi (Chrome'da /news → Aç → Test)
-6. 🔶 Yayına alma — **canlı: https://sudoku-duel-five.vercel.app** (Vercel fra1 + Neon Frankfurt, sıfırdan veri).
+6. ✅ Yayına alma — **canlı: https://sudoku-duel-five.vercel.app** (Vercel fra1 + Neon Frankfurt, sıfırdan veri).
    GitHub: `EmirhanPiskin/sudoku-duel` (private). İlk yükleme Vercel CLI ile (Git import "repository couldn't be found"
    verdi); sonra Emirhan Git bağlantısını kurdu → **`main`'e her push otomatik yayına çıkar**. Rehber: `docs/deploy.md`.
    Şema değişikliği varsa: ÖNCE canlıya `db:migrate` (DATABASE_URL_UNPOOLED ile), SONRA push.
@@ -305,6 +305,16 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
 
 7. ✅ Tasarım iyileştirmeleri (Emirhan seçti, bu sırayla): ✅ iPhone uyumu + alt menü → ✅ görsel kimlik → ✅
    oyun ekranı hissi (animasyon, kutlama, tuş boyutu) → ✅ kütüphane + giriş ekranı.
+8. ✅ Son dokunuşlar: yükleme iskeletleri, ipucu paneli (rakibe sor), hoş geldin ekranı + kişisel not, çevrimdışı
+   sayfası, iOS açılış ekranları, günkurusu teması + lilyumlar, fabrika ayarı / user:fresh betikleri,
+   metin haritası `docs/metinler.md` (Emirhan metinleri kendisi düzenleyecek).
+
+**Durum (2026-12-07): proje tamam.** Açık kalanlar (hepsi isteğe bağlı, Emirhan önemsiz saydı):
+- Oturum girişten itibaren sabit 30 gün (kayan değil) → Belinay ayda bir yeniden giriş yapar.
+- Şifre değiştirme ekranı yok (CLI ile). Bildirimler: VAPID_SUBJECT yer tutucu, iPhone'da gerçek push denenmedi.
+- Emirhan'ın bulunduğu bazı ağlar 5432'yi engelliyor → canlı DB betikleri için başka ağ ya da Neon SQL Editor
+  (migration elle uygulanırsa schema_migrations'a dosya adı + checksum satırı da eklenmeli).
+- Sürpriz öncesi: canlıda `db:factory-reset`, Belinay hesabıyla bir daha girmemek, giriş bilgilerini vermek.
 
 ### Tasarım notları
 - `src/app/(tabs)/` route group: `/`, `/stats`, `/news` + `layout.tsx` (alt menü `components/tab-bar.tsx`). Oyun ve
