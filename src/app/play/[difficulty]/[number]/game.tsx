@@ -21,6 +21,7 @@ import { HINT_PENALTY_MS, formatDuration } from '@/core/rules';
 import { Confetti } from '@/app/components/confetti';
 import { GameSkeleton } from '@/app/components/game-skeleton';
 import { GhostBars, GhostShowButton } from '@/app/components/ghost';
+import { GridLilies, LilyDecor } from '@/app/components/lilies';
 import { Heatmap } from '@/app/components/heatmap';
 import { RivalLine, StandingsList } from '@/app/components/standings';
 import type { AttemptView } from '@/server/attempts';
@@ -564,6 +565,7 @@ export function Game({ puzzle, initialStandings }: Props) {
           <GhostBars ghosts={ghosts} myFilled={myFilled} myMs={totalMs} onHide={() => setGhostPref(true)} />
         ))}
 
+      <LilyDecor />
       {celebrate && <Confetti />}
 
       <HintDialog
@@ -577,6 +579,7 @@ export function Game({ puzzle, initialStandings }: Props) {
       />
 
       <div className={`${styles.boardWrap} ${shake ? styles.shake : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setShake(false)}>
+        <GridLilies />
         {phase === 'loading' ? (
           <GameSkeleton inline />
         ) : paused ? (

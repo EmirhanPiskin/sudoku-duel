@@ -1,0 +1,138 @@
+/* Varsayılan gizli; yalnızca günkurusu temasında görünür */
+.decor,
+.gridCorners {
+  display: none;
+}
+
+:global(:root[data-theme='rose']) .decor,
+:global(:root[data-theme='rose']) .gridCorners {
+  display: block;
+}
+
+/* ─── Sayfa süsü: sabit, içeriğin arkasında ─────────────────────────────── */
+
+.decor {
+  position: fixed;
+  inset: 0;
+  /* -1: kapsayıcının (z-index'li / isolation'lı) katmanında, içeriğin ARKASINDA — 0 olsa konumlu öğe
+     olarak düğmelerin üstüne boyanırdı */
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--lily-opacity, 0.85);
+}
+
+.sprig,
+.head {
+  position: absolute;
+  display: block;
+}
+
+/* Telefon: ızgara tam genişlikte, süs yalnızca kenarlardan/köşelerden taşar */
+.br {
+  width: 170px;
+  right: -46px;
+  bottom: -34px;
+  transform: rotate(-14deg);
+  transform-origin: 50% 100%;
+}
+
+.bl {
+  width: 140px;
+  left: -48px;
+  bottom: -44px;
+  transform: scaleX(-1) rotate(-10deg);
+  transform-origin: 50% 100%;
+}
+
+.tr {
+  width: 112px;
+  right: -38px;
+  top: calc(env(safe-area-inset-top) + 40px);
+  transform: rotate(24deg);
+}
+
+.tl {
+  width: 74px;
+  left: -26px;
+  top: calc(env(safe-area-inset-top) + 120px);
+  transform: rotate(-30deg);
+  opacity: 0.8;
+}
+
+/* Geniş ekran: ortadaki sütunun iki yanında boşluk var → dallar büyük ve tam görünür */
+@media (min-width: 760px) {
+  .br {
+    width: 300px;
+    right: calc(50% - 560px);
+    bottom: -20px;
+  }
+
+  .bl {
+    width: 260px;
+    left: calc(50% - 520px);
+    bottom: -20px;
+  }
+
+  .tr {
+    width: 160px;
+    right: calc(50% - 470px);
+    top: 60px;
+  }
+
+  .tl {
+    width: 120px;
+    left: calc(50% - 450px);
+    top: 180px;
+  }
+}
+
+/* ─── Izgara köşeleri ───────────────────────────────────────────────────── */
+
+.gridCorners {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  display: block;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 1px 2px rgb(90 40 55 / 0.18));
+}
+
+/* Merkez köşenin biraz dışında: hücreye en fazla ~6px taşar, rakama değmez */
+.cornerTl {
+  left: -20px;
+  top: -22px;
+  transform: rotate(-20deg);
+}
+
+.cornerBr {
+  right: -20px;
+  bottom: -22px;
+  transform: rotate(160deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .head {
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+
+  .tl {
+    animation-delay: -3s;
+  }
+}
+
+/* Çok hafif sallanma (rüzgâr) — transform'u ezmesin diye ayrı "rotate" özelliği */
+@keyframes sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}

@@ -5,6 +5,7 @@ import { requireUser } from '@/server/auth';
 import { getStandings, headToHead } from '@/server/standings';
 import { logoutAction } from '@/app/actions';
 import { Brand } from '@/app/components/brand';
+import { ThemeToggle } from '@/app/components/theme-toggle';
 import styles from './home.module.css';
 import { LibraryGrid } from './library-grid';
 import { outcomeOf } from './outcome';
@@ -41,9 +42,12 @@ export default async function LibraryPage({ searchParams }: PageProps<'/'>) {
     <main className="stack">
       <div className="row">
         <Brand />
-        <form action={logoutAction}>
-          <button type="submit" className={`ghost ${styles.logout}`}>Çıkış</button>
-        </form>
+        <div className={styles.headActions}>
+          <ThemeToggle initial={user.theme} />
+          <form action={logoutAction}>
+            <button type="submit" className={`ghost ${styles.logout}`}>Çıkış</button>
+          </form>
+        </div>
       </div>
 
       <div className={styles.hello}>

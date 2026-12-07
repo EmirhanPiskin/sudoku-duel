@@ -1,6 +1,7 @@
 /* Tam ekran; alt menü yok (tabs grubunun dışında). Arka planda girişteki gibi mavi/turuncu ışık. */
 .page {
   position: relative;
+  isolation: isolate; /* lilyum süsü (z -1) gradyanın önünde, içeriğin arkasında kalsın */
   max-width: none;
   height: 100dvh;
   padding: 0;
@@ -29,6 +30,8 @@
 
 /* Yatay kaydırma: her sayfa bir ekran genişliği, parmakla bırakınca sayfaya oturur */
 .track {
+  position: relative;
+  z-index: 1; /* lilyum süsünün önünde */
   flex: 1;
   display: flex;
   overflow-x: auto;
@@ -258,6 +261,8 @@
 /* ─── Alt çubuk: noktalar + ileri ──────────────────────────────────────── */
 
 .footer {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -311,4 +316,14 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Günkurusu: not kartı rakip rengine (adaçayı) değil, pembe kağıda dönsün */
+:global(:root[data-theme='rose']) .note {
+  background: color-mix(in srgb, var(--lily-petal) 40%, var(--surface));
+  border-color: color-mix(in srgb, var(--lily-petal-deep) 45%, var(--border));
+}
+
+:global(:root[data-theme='rose']) .note figcaption {
+  color: var(--me-text);
 }

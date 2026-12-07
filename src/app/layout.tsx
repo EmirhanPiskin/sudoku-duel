@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Nunito } from 'next/font/google';
+import { cookies } from 'next/headers';
+import { THEME_COOKIE, isTheme, type Theme } from '@/core/theme';
+import { getCurrentUser } from '@/server/auth';
 import { SwRegister } from './components/sw-register';
 import { splashStartupImages } from './splash/devices';
 import './globals.css';
@@ -19,19 +22,37 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  viewportFit: 'cover', // env(safe-area-inset-*) değerleri gelsin (iPhone çentik / ev çizgisi)
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f4ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#16171a' },
-  ],
+/** Tema: oturum varsa kullanıcının tercihi (DB), yoksa bu cihazda son kullanılan (çerez), o da yoksa klasik. */
+async function currentTheme(): Promise<Theme> {
+  const user = await getCurrentUser(); // cache'li — sayfadaki requireUser ile aynı sorgu
+  if (user) return user.theme;
+  const c = (await cookies()).get(THEME_COOKIE)?.value;
+  return isTheme(c) ? c : 'classic';
+}
+
+// Tarayıcı / iPhone durum çubuğu rengi = sayfa zemini (globals.css'teki --bg ile aynı)
+const BAR: Record<Theme, { light: string; dark: string }> = {
+  classic: { light: '#f6f4ef', dark: '#16171a' },
+  rose: { light: '#f8efee', dark: '#1e1719' },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export async function generateViewport(): Promise<Viewport> {
+  const bar = BAR[await currentTheme()];
+  return {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover', // env(safe-area-inset-*) değerleri gelsin (iPhone çentik / ev çizgisi)
+    themeColor: [
+      { media: '(prefers-color-scheme: light)', color: bar.light },
+      { media: '(prefers-color-scheme: dark)', color: bar.dark },
+    ],
+  };
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = await currentTheme();
   return (
-    <html lang="tr" className={nunito.variable}>
+    <html lang="tr" className={nunito.variable} data-theme={theme}>
       <body>
         {children}
         <SwRegister />

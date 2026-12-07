@@ -7,7 +7,7 @@
   height: var(--s);
   padding: calc(var(--s) * 0.16);
   border-radius: calc(var(--s) * 0.26);
-  background: #2f5fd0; /* ikonla aynı — temaya göre değişmez */
+  background: var(--brand, #2f5fd0); /* ikonla aynı mavi; günkurusu temasında gül */
   flex-shrink: 0;
 }
 
@@ -17,7 +17,7 @@
 }
 
 .mark > .center {
-  background: #f28a4b;
+  background: var(--brand-center, #f28a4b); /* günkurusunda adaçayı */
 }
 
 .brand {

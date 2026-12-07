@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { nameSuffix } from '@/core/notify';
 import { BrandMark } from '@/app/components/brand';
 import { Confetti } from '@/app/components/confetti';
+import { LilyDecor } from '@/app/components/lilies';
 import { finishWelcome } from './actions';
 import styles from './welcome.module.css';
 
@@ -47,6 +48,7 @@ export function WelcomeSlides({ name, note, rival }: Props) {
 
   return (
     <main className={styles.page}>
+      <LilyDecor />
       <form action={finishWelcome} className={styles.skip}>
         <input type="hidden" name="dest" value="/" />
         {index < SLIDES - 1 && (

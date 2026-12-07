@@ -14,7 +14,8 @@ const HEAD = 190;
 const FOOT = 84;
 const H = HEAD + GRID + FOOT;
 
-const C = {
+// Görselin paleti gönderenin temasına uyar (her zaman AÇIK ton — WhatsApp'ta herkes aynı görsün)
+const CLASSIC = {
   bg: '#f6f4ef',
   surface: '#ffffff',
   text: '#1d1e21',
@@ -24,7 +25,23 @@ const C = {
   me: '#2f5fd0',
   rival: '#c2671b',
   mark: 'rgba(242, 138, 75, 0.28)',
+  brand: '#2f5fd0',
+  brandCenter: '#f28a4b',
 };
+const ROSE: typeof CLASSIC = {
+  bg: '#f8efee',
+  surface: '#fffafa',
+  text: '#3a2a2e',
+  muted: '#7a6268',
+  thin: '#ead6d5',
+  thick: '#6b5358',
+  me: '#943f58',
+  rival: '#b4576e', // sorulan kutunun çerçevesi: gül
+  mark: 'rgba(217, 138, 160, 0.3)',
+  brand: '#b4576e',
+  brandCenter: '#a9d4b9',
+};
+let C = CLASSIC;
 
 export interface BoardImageInput {
   board: Board;
@@ -34,6 +51,7 @@ export interface BoardImageInput {
 }
 
 export async function renderBoardImage({ board, selected, label, elapsed }: BoardImageInput): Promise<File> {
+  C = document.documentElement.dataset.theme === 'rose' ? ROSE : CLASSIC;
   await document.fonts?.ready;
   // next/font'un ürettiği aile adı (ör. "__Nunito_abc, …") — sayfadaki fontla aynı görünsün
   const family = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif';
@@ -164,14 +182,14 @@ export async function shareBoardImage(file: File, fallbackText: string): Promise
 }
 
 function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, s: number) {
-  ctx.fillStyle = C.me;
+  ctx.fillStyle = C.brand;
   roundRect(ctx, x, y, s, s, s * 0.26);
   ctx.fill();
   const pad = s * 0.16;
   const gap = s * 0.06;
   const t = (s - pad * 2 - gap * 2) / 3;
   for (let i = 0; i < 9; i++) {
-    ctx.fillStyle = i === 4 ? '#f28a4b' : '#ffffff';
+    ctx.fillStyle = i === 4 ? C.brandCenter : '#ffffff';
     roundRect(ctx, x + pad + (i % 3) * (t + gap), y + pad + Math.floor(i / 3) * (t + gap), t, t, t * 0.2);
     ctx.fill();
   }

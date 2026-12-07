@@ -171,3 +171,35 @@
   height: 12px;
   border-radius: 3px;
 }
+
+/*
+ * Günkurusu teması: aynı yapıda tek ton GÜL rampası (5 kademe, düzenli koyulaşır).
+ * Ölçüldü — açık: yüzeye 1.97/2.75/4.75/7.34/11.55, yazı ≥4.7 · koyu: 1.99/2.62/3.83/6.17/10.69, yazı ≥4.2 (büyük kalın rakam).
+ */
+:global(:root[data-theme='rose']) .box {
+  --b1: #e7a3b6;
+  --b2: #d77f99;
+  --b3: #b44f6b;
+  --b4: #8a3852;
+  --b5: #5e2236;
+  --t1: #3a2a2e;
+  --t2: #3a2a2e;
+  --t3: #ffffff;
+  --t4: #ffffff;
+  --t5: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root[data-theme='rose']) .box {
+    --b1: #7f3b52;
+    --b2: #9a4862;
+    --b3: #bd5f7b;
+    --b4: #dc8aa3;
+    --b5: #f5c9d6;
+    --t1: #ffffff;
+    --t2: #ffffff;
+    --t3: #2b1119;
+    --t4: #2b1119;
+    --t5: #2b1119;
+  }
+}

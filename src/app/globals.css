@@ -58,6 +58,70 @@
   }
 }
 
+/*
+ * GÜNKURUSU teması (<html data-theme="rose">, layout.tsx). Sen = koyu gül, rakip = AÇIK adaçayı:
+ * gül↔yeşil renk körlüğünde en çok karışan çift, bu yüzden parlaklıkları ayrık (açık 2.06:1, koyu 2.37:1).
+ * Ölçülen kontrastlar (yüzeye): açık sen 6.5 · rakip işaret 3.2 · soluk 5.4 · hint 5.1 | koyu sen 9.2 · rakip 3.9.
+ * :root[data-theme] özgüllüğü (0,2,0) klasik :root'u (0,1,0) her iki modda da ezer.
+ */
+:root[data-theme='rose'] {
+  --bg: #f8efee;
+  --surface: #fffafa;
+  --surface-2: #f3e4e3;
+  --text: #3a2a2e;
+  --muted: #7a6268;
+  --border: #ead6d5;
+  --accent: #943f58;
+  --accent-strong: #7e3249;
+  --accent-text: #ffffff;
+  --rival: #5f9a7d;
+  --me-text: #943f58;
+  --rival-text: #3f6a4f;
+  --hint: #8259b2;
+  --brand: #b4576e; /* logo zemini */
+  --brand-center: #a9d4b9;
+  --lily-petal: #f6d3dc;
+  --lily-petal-deep: #d98aa0;
+  --lily-vein: #c46a84;
+  --lily-leaf: #8fb39c;
+  --lily-leaf-deep: #6e957d;
+  --lily-anther: #a0522d;
+  --lily-opacity: 0.85;
+  --shadow-sm: 0 1px 2px rgb(90 40 55 / 0.07);
+  --shadow: 0 1px 2px rgb(90 40 55 / 0.06), 0 4px 16px rgb(90 40 55 / 0.08);
+  --shadow-lg: 0 2px 6px rgb(90 40 55 / 0.07), 0 12px 32px rgb(90 40 55 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='rose'] {
+    --bg: #1e1719;
+    --surface: #2a2023;
+    --surface-2: #34282c;
+    --text: #f3e7ea;
+    --muted: #b59ea5;
+    --border: #45353a;
+    --accent: #f2b6c6;
+    --accent-strong: #f6c8d4;
+    --accent-text: #2b1119;
+    --rival: #4f8a6e;
+    --me-text: #f2b6c6;
+    --rival-text: #a9d4b9;
+    --hint: #c3a4ec;
+    --brand: #b4576e;
+  --brand-center: #a9d4b9;
+    --lily-petal: #7a4655;
+    --lily-petal-deep: #a85d74;
+    --lily-vein: #d48aa0;
+    --lily-leaf: #46624f;
+    --lily-leaf-deep: #5d7d68;
+    --lily-anther: #d08a5a;
+    --lily-opacity: 0.55;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.35), 0 12px 32px rgb(0 0 0 / 0.4);
+  }
+}
+
 * {
   box-sizing: border-box;
 }

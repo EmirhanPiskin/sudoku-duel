@@ -39,6 +39,16 @@ Konuşma dili Türkçe; kod içi yorumlar da Türkçe. Tanımlayıcılar (deği�
   düello ("X şimdiden N bulmaca çözdü") · Ana Ekrana Ekle adımları + "Kolay #1 ile başla". Bildirimler önemsiz
   (Emirhan: "gitmese de olur") — hoş geldin ekranında bildirim izni istenmiyor.
 
+- **Günkurusu teması** (Emirhan istedi: pembe tonlar + ızgaranın etrafında lilyum): `users.theme` 'classic'|'rose'
+  (008; Belinay migration'da 'rose' — sürpriz, ilk girişte hazır). Herkes kütüphane başlığındaki 🎨/🌸 düğmesiyle
+  değiştirir (`components/theme-toggle.tsx` → `setThemeAction`). Kök layout `<html data-theme>` (oturum yoksa
+  `sd_theme` çerezi — giriş ekranı da son temayla açılsın). Renkler globals.css `:root[data-theme='rose']`: sen = koyu
+  gül, rakip = AÇIK adaçayı (gül↔yeşil renk körlüğünde karışır → parlaklıklar ayrık, ölçümler dosyada). Lilyumlar
+  `components/lilies.tsx` — elle çizilmiş SVG, renkler `--lily-*`; `LilyDecor` (sayfa kenarları, z-index -1 →
+  kapsayıcı kendi katman bağlamını kurmalı) + `GridLilies` (ızgaranın 2 köşesi). Klasikte CSS ile display:none.
+  Takılma haritası ve WhatsApp görseli de temaya uyar. Uygulama ikonu/açılış ekranı mavi kalır (ana ekran tek ikon).
+  Fabrika ayarı ve user:fresh temaya DOKUNMAZ.
+
 ### Ekstralar (yapılacak)
 - **Ghost modu:** önce çözenin ilerleme çubuğu, ikinci çözene yan tarafta.
 - **Replay:** ikisi de çözdükten sonra birbirinin çözümünü hızlandırılmış izleme.

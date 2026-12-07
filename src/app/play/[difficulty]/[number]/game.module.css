@@ -1,4 +1,6 @@
 .page {
+  position: relative;
+  z-index: 1; /* günkurusu süsleri (LilyDecor, z 0) arkada kalsın */
   max-width: 520px;
   margin: 0 auto;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
