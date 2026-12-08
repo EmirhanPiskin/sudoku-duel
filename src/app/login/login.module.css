@@ -1,5 +1,7 @@
 /* Ekranın ortasında; klavye açılınca da kayabilsin diye min-height (height değil) */
 .page {
+  position: relative;
+  isolation: isolate; /* lilyum süsü (z -1) zeminin önünde, formun arkasında */
   display: flex;
   align-items: center;
   justify-content: center;

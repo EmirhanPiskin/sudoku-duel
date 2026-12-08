@@ -2,7 +2,7 @@
 // Elle yazılmış düz JS: derlenmez, /sw.js olarak olduğu gibi sunulur.
 // Önbellek YALNIZCA offline.html: uygulama sayfaları/API hiç önbelleğe alınmaz (süre ve veri hep sunucudan).
 
-const CACHE = 'sd-offline-v1'; // offline.html değişirse sürümü artır
+const CACHE = 'sd-offline-v2'; // v2: günkurusu renkleri // offline.html değişirse sürümü artır
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {

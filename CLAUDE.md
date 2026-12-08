@@ -40,7 +40,7 @@ Konuşma dili Türkçe; kod içi yorumlar da Türkçe. Tanımlayıcılar (deği�
   (Emirhan: "gitmese de olur") — hoş geldin ekranında bildirim izni istenmiyor.
 
 - **Günkurusu teması** (Emirhan istedi: pembe tonlar + ızgaranın etrafında lilyum): `users.theme` 'classic'|'rose'
-  (008; Belinay migration'da 'rose' — sürpriz, ilk girişte hazır). Herkes kütüphane başlığındaki 🎨/🌸 düğmesiyle
+  (008; **009 ile sitenin VARSAYILANI 'rose'** — Emirhan: "default lilyumlu olsun"; DB default + tüm kullanıcılar + oturumsuz `DEFAULT_THEME`). Herkes kütüphane başlığındaki 🎨/🌸 düğmesiyle
   değiştirir (`components/theme-toggle.tsx` → `setThemeAction`). Kök layout `<html data-theme>` (oturum yoksa
   `sd_theme` çerezi — giriş ekranı da son temayla açılsın). Renkler globals.css `:root[data-theme='rose']`: sen = koyu
   gül, rakip = AÇIK adaçayı (gül↔yeşil renk körlüğünde karışır → parlaklıklar ayrık, ölçümler dosyada). Lilyumlar
@@ -292,7 +292,7 @@ puzzle_leaderboard  -- VIEW: ilk deneme + solved, RANK() OVER (PARTITION BY puzz
    - ✅ Kafa kafaya tablo
    - 🔶 Bildirimler — trigger, metin/görünürlük, okundu, abonelik uçları doğrulandı (18 kontrol);
      gerçek push tarayıcıda denenmedi (Chrome'da /news → Aç → Test)
-6. ✅ Yayına alma — **canlı: https://sudoku-duel-five.vercel.app** (Vercel fra1 + Neon Frankfurt, sıfırdan veri).
+6. ✅ Yayına alma — **canlı: https://whoisbettersudokuplayer.vercel.app** (eski `sudoku-duel-five.vercel.app` → yönlendirme, Vercel Domains) (Vercel fra1 + Neon Frankfurt, sıfırdan veri).
    GitHub: `EmirhanPiskin/sudoku-duel` (private). İlk yükleme Vercel CLI ile (Git import "repository couldn't be found"
    verdi); sonra Emirhan Git bağlantısını kurdu → **`main`'e her push otomatik yayına çıkar**. Rehber: `docs/deploy.md`.
    Şema değişikliği varsa: ÖNCE canlıya `db:migrate` (DATABASE_URL_UNPOOLED ile), SONRA push.

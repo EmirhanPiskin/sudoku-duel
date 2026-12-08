@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Nunito } from 'next/font/google';
 import { cookies } from 'next/headers';
-import { THEME_COOKIE, isTheme, type Theme } from '@/core/theme';
+import { DEFAULT_THEME, THEME_COOKIE, isTheme, type Theme } from '@/core/theme';
 import { getCurrentUser } from '@/server/auth';
 import { SwRegister } from './components/sw-register';
 import { splashStartupImages } from './splash/devices';
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   },
 };
 
-/** Tema: oturum varsa kullanıcının tercihi (DB), yoksa bu cihazda son kullanılan (çerez), o da yoksa klasik. */
+/** Tema: oturum varsa kullanıcının tercihi (DB), yoksa bu cihazda son kullanılan (çerez), o da yoksa varsayılan (gül). */
 async function currentTheme(): Promise<Theme> {
   const user = await getCurrentUser(); // cache'li — sayfadaki requireUser ile aynı sorgu
   if (user) return user.theme;
   const c = (await cookies()).get(THEME_COOKIE)?.value;
-  return isTheme(c) ? c : 'classic';
+  return isTheme(c) ? c : DEFAULT_THEME;
 }
 
 // Tarayıcı / iPhone durum çubuğu rengi = sayfa zemini (globals.css'teki --bg ile aynı)

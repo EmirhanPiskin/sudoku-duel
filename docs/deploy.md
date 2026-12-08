@@ -144,7 +144,7 @@ npx vercel@latest           # ilk kurulum: proje adı sudoku-duel, dizin ./, aya
 npx vercel@latest --prod    # canlıya çıkış — sonraki her güncellemede de bu komut
 ```
 
-`.vercelignore` yerel `.env*` dosyalarının yüklenmesini engeller. Canlı adres: **https://sudoku-duel-five.vercel.app**
+`.vercelignore` yerel `.env*` dosyalarının yüklenmesini engeller. Canlı adres: **https://whoisbettersudokuplayer.vercel.app** (eski `sudoku-duel-five.vercel.app` buraya yönlenir)
 
 ## 5. Kontrol
 

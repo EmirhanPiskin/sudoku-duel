@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/server/auth';
 import { BrandMark } from '@/app/components/brand';
+import { LilyDecor } from '@/app/components/lilies';
 import { LoginForm } from './login-form';
 import styles from './login.module.css';
 
@@ -8,6 +9,7 @@ export default async function LoginPage() {
   if (await getCurrentUser()) redirect('/');
   return (
     <main className={styles.page}>
+      <LilyDecor />
       <div className={styles.inner}>
         <header className={styles.hero}>
           <span className={styles.markWrap}>
