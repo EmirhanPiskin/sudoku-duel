@@ -73,7 +73,7 @@ export function WelcomeSlides({ name, note, rival }: Props) {
           <p className={styles.lead}>
             {r ? (
               <>
-                <strong>{r}</strong> seni bir sudoku düellosuna çağırıyor. Aynı bulmacalar — kim daha hızlı?
+                Madem <strong>{r}</strong>'dan daha iyi olduğunu iddia ediyorsun, e gel o zaman 😝
               </>
             ) : (
               'Aynı bulmacalar — kim daha hızlı?'

@@ -63,7 +63,7 @@ function resultHeadline(standings: PuzzleStandings): { title: string; sub?: stri
   const solved = rivals.filter((r) => r.state === 'solved' && r.rank !== null).sort((a, b) => a.rank! - b.rank!);
   if (!solved.length) {
     const waiting = rivals[0]?.displayName;
-    return { title: 'Çözdün! 🎉', sub: waiting ? `Sıra ${waiting}${nameSuffix(waiting, 'loc')} — süren onu bekliyor` : undefined };
+    return { title: 'Çözdün! 🎉', sub: waiting ? `Sıra ${waiting}${nameSuffix(waiting, 'loc')}` : undefined };
   }
   const best = solved[0];
   // Fark ekrandaki (aşağı yuvarlanmış) saniyelerden — kullanıcının kafadan yaptığı çıkarmayla tutsun
@@ -343,7 +343,7 @@ export function Game({ puzzle, initialStandings }: Props) {
     const text = `Sudoku Düello · ${puzzle.label} — takıldım, yardım et! (görsel indirildi, ekle)`;
     shareBoardImage(askFile, text)
       .then((r) => {
-        if (r === 'shared') setMessage(`📸 Gönderildi — bakalım ${rivalName} ne diyecek 👀`);
+        if (r === 'shared') setMessage(`📸 Gönderildi, rahat ol {rivalName} rahatlıkla çözecektir`);
         // Bilgisayar: paylaşım menüsü yok → görsel indirildi, WhatsApp Web açıldı; ekleyip göndermek kullanıcıda
         if (r === 'fallback') setMessage('📸 Görsel indirildi — WhatsApp’ta sohbete ekleyip gönder');
       })

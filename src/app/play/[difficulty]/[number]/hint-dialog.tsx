@@ -47,7 +47,7 @@ export function HintDialog({ open, target, rivalName, imageReady, onHint, onAsk,
           <span className={styles.icon} aria-hidden>💡</span>
           <span className={styles.text}>
             <strong>{target === 'selected' ? 'Seçili kutuyu doldur' : 'Rastgele bir kutuyu doldur'}</strong>
-            <span className={styles.sub}>Doğru rakam yazılır · süren +30 sn</span>
+            <span className={styles.sub}>Doğru rakam yazılır · süren +30 sn (Bence Emirhan'a sor)</span>
           </span>
           <span className={`${styles.tag} ${styles.tagCost}`}>+30 sn</span>
         </button>
@@ -60,7 +60,7 @@ export function HintDialog({ open, target, rivalName, imageReady, onHint, onAsk,
                 {rivalName}
                 {nameSuffix(rivalName, 'dat')} sor
               </strong>
-              <span className={styles.sub}>Izgaranın fotoğrafı WhatsApp&apos;tan gider · ceza yok, sadece biraz gurur 😏</span>
+              <span className={styles.sub}>Gurur yapmaya gerek yok, {rivalName} anlayışlıdır 😝 Izgaranın fotoğrafı WhatsApp&apos;tan gider</span>
             </span>
             <span className={`${styles.tag} ${styles.tagFree}`}>bedava</span>
           </button>

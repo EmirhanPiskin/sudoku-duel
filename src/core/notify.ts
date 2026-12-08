@@ -50,7 +50,7 @@ export function rivalSolvedText(f: RivalSolvedFacts): string {
   const base = `${f.actorName} ${label}${when} çözdü`;
   if (!f.mine) return `${base}, senin sıran 👀`;
   const mine = formatDuration(f.mine.ms);
-  if (f.mine.result === 'win') return `${base} — düelloyu sen kazandın 🏆 (${mine})`;
-  if (f.mine.result === 'loss') return `${base} ve düelloyu kazandı (senin süren ${mine})`;
+  if (f.mine.result === 'win') return `${base} — sen gerçekten ondan çok daha iyisin 🏆 (${mine})`;
+  if (f.mine.result === 'loss') return `${base} artık onun senden daha iyi olduğunu kabul etmelisin (senin süren ${mine})`;
   return `${base} — berabere! (${mine})`;
 }

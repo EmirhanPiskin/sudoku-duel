@@ -88,8 +88,8 @@ export async function renderBoardImage({ board, selected, label, elapsed }: Boar
   ctx.fillStyle = C.text;
   ctx.font = font(800, 40);
   const ask = selected !== null && board.values[selected] === 0 && !board.givens[selected]
-    ? 'Takıldım 🙈 İşaretli kutuya ne gelir?'
-    : 'Takıldım 🙈 Yardım et!';
+    ? 'Engin sudoku bilgin ile bana yardım et!'
+    : '';
   ctx.fillText(ask, PAD, 150);
 
   // ─── Izgara
@@ -151,7 +151,7 @@ export async function renderBoardImage({ board, selected, label, elapsed }: Boar
   ctx.fillStyle = C.muted;
   ctx.font = font(600, 26);
   ctx.textAlign = 'center';
-  ctx.fillText('Sudoku Düello · cevabı yaz, ben dolduruyorum 😇', W / 2, HEAD + GRID + FOOT / 2 + 4);
+  ctx.fillText('Sen yardım etmezsen sanırım cevabı bulamayacağım :(', W / 2, HEAD + GRID + FOOT / 2 + 4);
 
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
   if (!blob) throw new Error('Görsel oluşturulamadı');

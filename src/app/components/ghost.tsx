@@ -47,7 +47,7 @@ export function GhostBars({
         let note: string | null = null;
         if (done) note = `bitirdi · ${formatDuration(g.finalTimeMs)}`;
         else if (diff !== null && Math.abs(diff) >= 1000) {
-          note = diff > 0 ? `${formatDuration(diff)} gerideysin` : `${formatDuration(-diff)} öndesin`;
+          note = diff > 0 ? `${formatDuration(diff)} geridesin` : `${formatDuration(-diff)} öndesin`;
         }
         return (
           <Bar
