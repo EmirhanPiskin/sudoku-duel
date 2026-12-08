@@ -47,7 +47,10 @@ export function HintDialog({ open, target, rivalName, imageReady, onHint, onAsk,
           <span className={styles.icon} aria-hidden>💡</span>
           <span className={styles.text}>
             <strong>{target === 'selected' ? 'Seçili kutuyu doldur' : 'Rastgele bir kutuyu doldur'}</strong>
-            <span className={styles.sub}>Doğru rakam yazılır · süren +30 sn (Bence Emirhan'a sor)</span>
+            <span className={styles.sub}>
+              Doğru rakam yazılır · süren +30 sn
+              {rivalName && ` (Bence ${rivalName}${nameSuffix(rivalName, 'dat')} sor)`}
+            </span>
           </span>
           <span className={`${styles.tag} ${styles.tagCost}`}>+30 sn</span>
         </button>

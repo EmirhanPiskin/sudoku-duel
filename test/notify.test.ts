@@ -52,6 +52,6 @@ test('göz açtıysam süre görünür', () => {
 test('ben çözdüysem düello sonucu', () => {
   const base = { actorName: 'Belinay', difficulty: 'easy' as const, number: 40, actorMs: 571_000 };
   assert.equal(rivalSolvedText({ ...base, mine: { ms: 462_000, result: 'win' } }), "Belinay Kolay #40'ı 9:31 sürede çözdü — sen gerçekten ondan çok daha iyisin 🏆 (7:42)");
-  assert.equal(rivalSolvedText({ ...base, mine: { ms: 600_000, result: 'loss' } }), "Belinay Kolay #40'ı 9:31 sürede çözdü artık onun senden daha iyi olduğunu kabul etmelisin (senin süren 10:00)");
+  assert.equal(rivalSolvedText({ ...base, mine: { ms: 600_000, result: 'loss' } }), "Belinay Kolay #40'ı 9:31 sürede çözdü — artık onun senden daha iyi olduğunu kabul etmelisin (senin süren 10:00)");
   assert.equal(rivalSolvedText({ ...base, mine: { ms: 571_000, result: 'draw' } }), "Belinay Kolay #40'ı 9:31 sürede çözdü — berabere! (9:31)");
 });
